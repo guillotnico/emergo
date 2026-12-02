@@ -36,7 +36,8 @@ docs/
 │   ├── coding-style.md                ← Dart, lints, null-safety stricte
 │   ├── testing.md                     ← pyramide, test vectors R, fakes
 │   ├── i18n.md                        ← tutoiement poli, langues cibles
-│   └── commits.md                     ← Conventional Commits
+│   ├── commits.md                     ← Conventional Commits
+│   └── versioning.md                  ← X.Y.Z-état (méthode Nicolas Hachet)
 │
 └── guides/                            ← tutoriels pas-à-pas
     ├── onboarding.md                  ← premier jour sur le repo

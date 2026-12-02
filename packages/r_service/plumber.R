@@ -27,6 +27,17 @@ col_num <- function(df, patterns) {
   NA_real_
 }
 
+# Variante pour toute une colonne (lignes multiples)
+col_vec <- function(df, patterns) {
+  for (p in patterns) {
+    idx <- grep(p, names(df), value = FALSE)
+    if (length(idx) > 0) {
+      return(as.numeric(df[, idx[1]]))
+    }
+  }
+  rep(NA_real_, nrow(df))
+}
+
 fit_tsd <- function(species, rmu) {
   key <- paste(species, rmu, sep = "::")
   if (exists(key, envir = .cache)) {
@@ -195,6 +206,110 @@ function(req, res) {
       maxTemperatureCelsius       = col_num(row, c("^Temperature.max.mean$", "^Temperature.max$")),
       maleFrequency               = col_num(row, c("^TSP.TimeWeighted.sexratio.mean$",
                                                     "^TSP.TimeWeighted.sexratio$"))
+    )
+  }, error = function(e) {
+    res$status <- 500
+    list(error = as.character(e$message))
+  })
+}
+
+#* Simule l'incubation pour chaque date de ponte possible
+#*
+#* Corps JSON attendu :
+#* {
+#*   "species": "Caretta caretta",         (defaut Mediterranean TSD)
+#*   "rmu": "Mediterranean",
+#*   "skipHours": 24,                      (une date de ponte toutes les N heures)
+#*   "readings": [
+#*     {"minutesFromStart": 0, "temperatureCelsius": 25.0},
+#*     ...
+#*   ]
+#* }
+#*
+#* Modèle de croissance utilisé : resultNest_4p_SSM (Caretta caretta).
+#* @serializer json
+#* @post /season/simulate
+function(req, res) {
+  body <- tryCatch(
+    jsonlite::fromJSON(req$postBody, simplifyVector = FALSE),
+    error = function(e) NULL
+  )
+  if (is.null(body) || is.null(body$readings) || length(body$readings) < 100) {
+    res$status <- 400
+    return(list(error = "readings doit contenir au moins 100 points"))
+  }
+
+  tryCatch({
+    species    <- if (!is.null(body$species)) as.character(body$species) else "Caretta caretta"
+    rmu        <- if (!is.null(body$rmu)) as.character(body$rmu) else "Mediterranean"
+    skip_hours <- if (!is.null(body$skipHours)) as.integer(body$skipHours) else 24L
+    if (is.na(skip_hours) || skip_hours < 1) skip_hours <- 24L
+
+    minutes <- vapply(body$readings,
+                      function(r) as.integer(r$minutesFromStart), integer(1))
+    temps   <- vapply(body$readings,
+                      function(r) as.numeric(r$temperatureCelsius), numeric(1))
+    if (any(is.na(minutes)) || any(is.na(temps))) {
+      res$status <- 400
+      return(list(error = "readings doit contenir minutesFromStart + temperatureCelsius numériques"))
+    }
+
+    tdf <- data.frame(Time = minutes, Temperature = temps)
+
+    # skip = nombre de points entre deux dates de ponte testées
+    # On déduit le pas effectif en minutes entre deux lignes du dataset,
+    # puis le nombre de lignes correspondant à skip_hours.
+    step_minutes <- if (length(minutes) >= 2) {
+      median(diff(minutes))
+    } else {
+      60L
+    }
+    skip_rows <- max(1L, as.integer(round(skip_hours * 60L / step_minutes)))
+
+    growth  <- get_default_growth()
+    tsd_mod <- fit_tsd(species, rmu)
+
+    out <- MovingIncubation(
+      NestsResult   = growth,
+      temperatures.df = tdf,
+      tsd           = tsd_mod,
+      GTRN.CI       = NULL,
+      tsd.CI        = NULL,
+      skip          = skip_rows,
+      embryo.stages = "Caretta caretta.SCL",
+      parallel      = FALSE,
+      progressbar   = FALSE,
+      replicate.CI  = 1
+    )
+
+    # out est un data.frame : une ligne par date de ponte
+    times_min     <- col_vec(out, c("^Time$"))
+    incubation    <- col_vec(out, c("^Incubation.length.mean$", "^Incubation.length$"))
+    tsp_temp      <- col_vec(out, c("^TSP.GrowthWeighted.temperature.mean$",
+                                     "^TSP.GrowthWeighted.temperature$",
+                                     "^TSP.TimeWeighted.temperature.mean$",
+                                     "^TSP.TimeWeighted.temperature$"))
+    male_freq     <- col_vec(out, c("^TSP.GrowthWeighted.sexratio.mean$",
+                                     "^TSP.GrowthWeighted.sexratio$",
+                                     "^TSP.TimeWeighted.sexratio.mean$",
+                                     "^TSP.TimeWeighted.sexratio$"))
+
+    points <- lapply(seq_len(nrow(out)), function(i) {
+      list(
+        layingMinuteFromStart   = times_min[i],
+        incubationLengthMinutes = incubation[i],
+        tspTemperatureCelsius   = tsp_temp[i],
+        maleFrequency           = male_freq[i]
+      )
+    })
+
+    list(
+      species        = species,
+      rmu            = rmu,
+      skipHours      = skip_hours,
+      inputPoints    = length(minutes),
+      pointCount     = length(points),
+      points         = points
     )
   }, error = function(e) {
     res$status <- 500

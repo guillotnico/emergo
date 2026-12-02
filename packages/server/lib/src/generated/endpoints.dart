@@ -10,8 +10,10 @@
 // ignore_for_file: invalid_use_of_internal_member
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:emergo_server/src/generated/nest_reading.dart' as _ia26uoaj;
 import 'package:serverpod/serverpod.dart' as _is;
 import '../endpoints/greeting_endpoint.dart' as _imlzn9oq;
+import '../endpoints/nests_endpoint.dart' as _idi938pn;
 import '../endpoints/sex_ratio_endpoint.dart' as _iii1pvs6;
 
 class Endpoints extends _is.EndpointDispatch {
@@ -27,6 +29,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'greeting',
+          null,
+        ),
+      'nests': _idi938pn.NestsEndpoint()
+        ..initialize(
+          server,
+          'nests',
           null,
         ),
       'sexRatio': _iii1pvs6.SexRatioEndpoint()
@@ -56,6 +64,48 @@ class Endpoints extends _is.EndpointDispatch {
               (endpoints['greeting'] as _imlzn9oq.GreetingEndpoint).hello(
             session,
             params['name'],
+          ),
+        )
+      },
+    );
+    connectors['nests'] = _is.EndpointConnector(
+      name: 'nests',
+      endpoint: endpoints['nests']!,
+      methodConnectors: {
+        'analyze': _is.MethodConnector(
+          name: 'analyze',
+          params: {
+            'nestId': _is.ParameterDescription(
+              name: 'nestId',
+              type: _is.getType<String>(),
+              nullable: false,
+            ),
+            'readings': _is.ParameterDescription(
+              name: 'readings',
+              type: _is.getType<List<_ia26uoaj.NestReading>>(),
+              nullable: false,
+            ),
+            'species': _is.ParameterDescription(
+              name: 'species',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'rmu': _is.ParameterDescription(
+              name: 'rmu',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call: (
+            _is.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['nests'] as _idi938pn.NestsEndpoint).analyze(
+            session,
+            nestId: params['nestId'],
+            readings: params['readings'],
+            species: params['species'],
+            rmu: params['rmu'],
           ),
         )
       },

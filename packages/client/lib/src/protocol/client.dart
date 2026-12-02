@@ -12,6 +12,8 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
 
+import 'package:emergo_client/src/protocol/nest_analysis.dart' as _izwcrzu1;
+import 'package:emergo_client/src/protocol/nest_reading.dart' as _iu5qz5bg;
 import 'package:emergo_client/src/protocol/sex_ratio_prediction.dart'
     as _ixrt2xft;
 import 'package:http/http.dart' as _i85jenna;
@@ -28,6 +30,26 @@ class EndpointGreeting extends _isc.EndpointRef {
 
   _ida.Future<String> hello(String name) =>
       caller.callServerEndpoint<String>('greeting', 'hello', {'name': name});
+}
+
+/// {@category Endpoint}
+class EndpointNests extends _isc.EndpointRef {
+  EndpointNests(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'nests';
+
+  _ida.Future<_izwcrzu1.NestAnalysis> analyze({
+    required String nestId,
+    required List<_iu5qz5bg.NestReading> readings,
+    String? species,
+    String? rmu,
+  }) => caller.callServerEndpoint<_izwcrzu1.NestAnalysis>('nests', 'analyze', {
+    'nestId': nestId,
+    'readings': readings,
+    'species': species,
+    'rmu': rmu,
+  });
 }
 
 /// {@category Endpoint}
@@ -71,16 +93,20 @@ class Client extends _isc.ServerpodClientShared {
          httpClientOverride: httpClientOverride,
        ) {
     greeting = EndpointGreeting(this);
+    nests = EndpointNests(this);
     sexRatio = EndpointSexRatio(this);
   }
 
   late final EndpointGreeting greeting;
+
+  late final EndpointNests nests;
 
   late final EndpointSexRatio sexRatio;
 
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
     'greeting': greeting,
+    'nests': nests,
     'sexRatio': sexRatio,
   };
 

@@ -11,11 +11,16 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:emergo_client/src/protocol/nest_reading.dart' as _iu5qz5bg;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 
 import 'nest.dart' as _i6fhmjbs;
+import 'nest_analysis.dart' as _ifrlvz7g;
+import 'nest_reading.dart' as _iowmpkqx;
 import 'sex_ratio_prediction.dart' as _ioqlzjrp;
 export 'nest.dart';
+export 'nest_analysis.dart';
+export 'nest_reading.dart';
 export 'sex_ratio_prediction.dart';
 export 'client.dart';
 
@@ -33,12 +38,22 @@ class Protocol extends _isc.SerializationManager
         this,
         types: const [
           _isc.getType<_i6fhmjbs.Nest>,
+          _isc.getType<_ifrlvz7g.NestAnalysis>,
+          _isc.getType<_iowmpkqx.NestReading>,
           _isc.getType<_ioqlzjrp.SexRatioPrediction>,
           _isc.getType<_i6fhmjbs.Nest?>,
+          _isc.getType<_ifrlvz7g.NestAnalysis?>,
+          _isc.getType<_iowmpkqx.NestReading?>,
           _isc.getType<_ioqlzjrp.SexRatioPrediction?>,
+          _isc.getType<List<_iu5qz5bg.NestReading>>,
         ],
         modules: const [],
-        classNames: const ['Nest', 'SexRatioPrediction'],
+        classNames: const [
+          'Nest',
+          'NestAnalysis',
+          'NestReading',
+          'SexRatioPrediction',
+        ],
       );
 
   static String? getClassNameFromObjectJson(dynamic data) =>
@@ -65,14 +80,32 @@ class Protocol extends _isc.SerializationManager
     if (t == _i6fhmjbs.Nest) {
       return _i6fhmjbs.Nest.fromJson(data) as T;
     }
+    if (t == _ifrlvz7g.NestAnalysis) {
+      return _ifrlvz7g.NestAnalysis.fromJson(data) as T;
+    }
+    if (t == _iowmpkqx.NestReading) {
+      return _iowmpkqx.NestReading.fromJson(data) as T;
+    }
     if (t == _ioqlzjrp.SexRatioPrediction) {
       return _ioqlzjrp.SexRatioPrediction.fromJson(data) as T;
     }
     if (t == _isc.getType<_i6fhmjbs.Nest?>()) {
       return (data != null ? _i6fhmjbs.Nest.fromJson(data) : null) as T;
     }
+    if (t == _isc.getType<_ifrlvz7g.NestAnalysis?>()) {
+      return (data != null ? _ifrlvz7g.NestAnalysis.fromJson(data) : null) as T;
+    }
+    if (t == _isc.getType<_iowmpkqx.NestReading?>()) {
+      return (data != null ? _iowmpkqx.NestReading.fromJson(data) : null) as T;
+    }
     if (t == _isc.getType<_ioqlzjrp.SexRatioPrediction?>()) {
       return (data != null ? _ioqlzjrp.SexRatioPrediction.fromJson(data) : null)
+          as T;
+    }
+    if (t == List<_iu5qz5bg.NestReading>) {
+      return (data as List)
+              .map((e) => deserialize<_iu5qz5bg.NestReading>(e))
+              .toList()
           as T;
     }
     return super.deserialize<T>(data, t);
@@ -81,6 +114,8 @@ class Protocol extends _isc.SerializationManager
   static String? getClassNameForType(Type type) {
     return switch (type) {
       _i6fhmjbs.Nest => 'Nest',
+      _ifrlvz7g.NestAnalysis => 'NestAnalysis',
+      _iowmpkqx.NestReading => 'NestReading',
       _ioqlzjrp.SexRatioPrediction => 'SexRatioPrediction',
       _ => null,
     };
@@ -98,6 +133,10 @@ class Protocol extends _isc.SerializationManager
     switch (data) {
       case _i6fhmjbs.Nest():
         return 'Nest';
+      case _ifrlvz7g.NestAnalysis():
+        return 'NestAnalysis';
+      case _iowmpkqx.NestReading():
+        return 'NestReading';
       case _ioqlzjrp.SexRatioPrediction():
         return 'SexRatioPrediction';
     }
@@ -112,6 +151,12 @@ class Protocol extends _isc.SerializationManager
     }
     if (dataClassName == 'Nest') {
       return deserialize<_i6fhmjbs.Nest>(data['data']);
+    }
+    if (dataClassName == 'NestAnalysis') {
+      return deserialize<_ifrlvz7g.NestAnalysis>(data['data']);
+    }
+    if (dataClassName == 'NestReading') {
+      return deserialize<_iowmpkqx.NestReading>(data['data']);
     }
     if (dataClassName == 'SexRatioPrediction') {
       return deserialize<_ioqlzjrp.SexRatioPrediction>(data['data']);

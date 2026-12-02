@@ -1,0 +1,4 @@
+class: NestReading
+fields:
+  minutesSinceLaying: int
+  temperatureCelsius: double

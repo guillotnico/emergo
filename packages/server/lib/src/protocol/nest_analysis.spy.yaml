@@ -1,0 +1,14 @@
+class: NestAnalysis
+fields:
+  nestId: String
+  species: String
+  rmu: String
+  readingCount: int
+  incubationLengthMinutes: double
+  tspBeginMinutes: double
+  tspEndMinutes: double
+  tspLengthMinutes: double
+  tspMeanTemperatureCelsius: double
+  tspGrowthWeightedTempCelsius: double
+  maxTemperatureCelsius: double
+  maleFrequency: double?

@@ -27,13 +27,18 @@ class HomePage extends ConsumerWidget {
             ),
             const Spacer(),
             PrimaryButton(
-              label: 'Prédire un sex-ratio',
-              onPressed: () => context.go(AppRoutes.sexRatio),
+              label: 'Analyser un nid',
+              onPressed: () => context.go(AppRoutes.nestAnalysis),
             ),
             const SizedBox(height: AppSpacing.sm),
             OutlinedButton(
+              onPressed: () => context.go(AppRoutes.sexRatio),
+              child: const Text('Prédire un sex-ratio (température constante)'),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            TextButton(
               onPressed: () => context.go(AppRoutes.nests),
-              child: const Text('Voir mes nids'),
+              child: const Text('Voir mes nids (WIP)'),
             ),
           ],
         ),

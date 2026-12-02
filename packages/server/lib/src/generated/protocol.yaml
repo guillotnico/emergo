@@ -1,4 +1,6 @@
 greeting:
   - hello:
+nests:
+  - analyze:
 sexRatio:
   - predict:

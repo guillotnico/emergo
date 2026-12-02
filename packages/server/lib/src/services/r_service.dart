@@ -50,6 +50,30 @@ class RService {
     return body;
   }
 
+  Future<Map<String, dynamic>> _postJson(
+    String path,
+    Map<String, dynamic> payload, {
+    Duration? timeout,
+  }) async {
+    final uri = _baseUrl.replace(path: path);
+    http.Response res;
+    try {
+      res = await _client
+          .post(uri,
+              headers: {'content-type': 'application/json'},
+              body: jsonEncode(payload))
+          .timeout(timeout ?? _timeout);
+    } catch (e) {
+      throw RServiceException('Appel R indisponible: $e');
+    }
+    final body = jsonDecode(res.body) as Map<String, dynamic>;
+    if (res.statusCode >= 400) {
+      final err = body['error'] ?? body.toString();
+      throw RServiceException('$err', statusCode: res.statusCode);
+    }
+    return body;
+  }
+
   static double _firstDouble(Object? value) {
     if (value is List && value.isNotEmpty) {
       return (value.first as num).toDouble();
@@ -62,6 +86,26 @@ class RService {
     if (value is List && value.isNotEmpty) return value.first as String;
     if (value is String) return value;
     throw const RServiceException('Format inattendu côté R (string manquant)');
+  }
+
+  static int _firstInt(Object? value) {
+    if (value is List && value.isNotEmpty) {
+      return (value.first as num).toInt();
+    }
+    if (value is num) return value.toInt();
+    throw const RServiceException('Format inattendu côté R (int manquant)');
+  }
+
+  static double? _firstDoubleOrNull(Object? value) {
+    if (value == null) return null;
+    if (value is List) {
+      if (value.isEmpty) return null;
+      final first = value.first;
+      if (first == null) return null;
+      return (first as num).toDouble();
+    }
+    if (value is num) return value.toDouble();
+    return null;
   }
 
   Future<SexRatioResult> predictSexRatio({
@@ -101,6 +145,48 @@ class RService {
       trtCelsius: _firstDouble(body['trt']),
       trtLowCelsius: _firstDouble(body['trtLow']),
       trtHighCelsius: _firstDouble(body['trtHigh']),
+    );
+  }
+
+  Future<NestAnalysisResult> analyzeNest({
+    required String nestId,
+    required List<({int minutesSinceLaying, double temperatureCelsius})>
+        readings,
+    required String species,
+    required String rmu,
+  }) async {
+    final payload = <String, dynamic>{
+      'nestId': nestId,
+      'species': species,
+      'rmu': rmu,
+      'readings': [
+        for (final r in readings)
+          {
+            'minutesSinceLaying': r.minutesSinceLaying,
+            'temperatureCelsius': r.temperatureCelsius,
+          }
+      ],
+    };
+    final body = await _postJson(
+      '/nest/stats',
+      payload,
+      timeout: const Duration(seconds: 60),
+    );
+    return NestAnalysisResult(
+      nestId: _firstString(body['nestId']),
+      species: _firstString(body['species']),
+      rmu: _firstString(body['rmu']),
+      readingCount: _firstInt(body['readingCount']),
+      incubationLengthMinutes: _firstDouble(body['incubationLengthMinutes']),
+      tspBeginMinutes: _firstDouble(body['tspBeginMinutes']),
+      tspEndMinutes: _firstDouble(body['tspEndMinutes']),
+      tspLengthMinutes: _firstDouble(body['tspLengthMinutes']),
+      tspMeanTemperatureCelsius:
+          _firstDouble(body['tspMeanTemperatureCelsius']),
+      tspGrowthWeightedTempCelsius:
+          _firstDouble(body['tspGrowthWeightedTempCelsius']),
+      maxTemperatureCelsius: _firstDouble(body['maxTemperatureCelsius']),
+      maleFrequency: _firstDoubleOrNull(body['maleFrequency']),
     );
   }
 
@@ -150,6 +236,36 @@ class PivotResult {
   final double trtCelsius;
   final double trtLowCelsius;
   final double trtHighCelsius;
+}
+
+class NestAnalysisResult {
+  const NestAnalysisResult({
+    required this.nestId,
+    required this.species,
+    required this.rmu,
+    required this.readingCount,
+    required this.incubationLengthMinutes,
+    required this.tspBeginMinutes,
+    required this.tspEndMinutes,
+    required this.tspLengthMinutes,
+    required this.tspMeanTemperatureCelsius,
+    required this.tspGrowthWeightedTempCelsius,
+    required this.maxTemperatureCelsius,
+    required this.maleFrequency,
+  });
+
+  final String nestId;
+  final String species;
+  final String rmu;
+  final int readingCount;
+  final double incubationLengthMinutes;
+  final double tspBeginMinutes;
+  final double tspEndMinutes;
+  final double tspLengthMinutes;
+  final double tspMeanTemperatureCelsius;
+  final double tspGrowthWeightedTempCelsius;
+  final double maxTemperatureCelsius;
+  final double? maleFrequency;
 }
 
 class HealthResult {

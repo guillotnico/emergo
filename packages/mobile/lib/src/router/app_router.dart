@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../features/home/presentation/pages/home_page.dart';
+import '../features/nest_analysis/presentation/pages/nest_analysis_page.dart';
 import '../features/nests/presentation/pages/nest_detail_page.dart';
 import '../features/nests/presentation/pages/nests_page.dart';
 import '../features/settings/presentation/pages/settings_page.dart';
@@ -39,6 +40,10 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: AppRoutes.sexRatio,
         builder: (context, state) => const SexRatioPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.nestAnalysis,
+        builder: (context, state) => const NestAnalysisPage(),
       ),
     ],
   );

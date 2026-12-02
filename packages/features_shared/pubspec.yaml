@@ -1,7 +1,7 @@
 name: features_shared
 description: Features réutilisables entre mobile et dashboard (auth, etc.) en clean archi.
 publish_to: none
-version: 0.3.0
+version: 0.4.0
 resolution: workspace
 
 environment:

@@ -1,7 +1,7 @@
 name: emergo_client
 description: Client Serverpod typé pour mobile et dashboard.
 publish_to: none
-version: 0.4.0
+version: 0.5.0
 resolution: workspace
 
 environment:

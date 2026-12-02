@@ -70,6 +70,45 @@ fit_tsd <- function(species, rmu) {
   model
 }
 
+# Fit du modèle de succès d'éclosion sur DatabaseTSD.
+# Filtré par espèce uniquement (moins population-dépendant que la TSD).
+fit_hatching <- function(species) {
+  key <- paste("hs", species, sep = "::")
+  if (exists(key, envir = .cache)) {
+    return(get(key, envir = .cache))
+  }
+
+  data(DatabaseTSD, envir = environment())
+  sub <- subset(
+    DatabaseTSD,
+    Species == species &
+      (is.na(Note) | Note != "Sinusoidal pattern") &
+      !is.na(Total) & Total != 0 &
+      !is.na(Hatched) & !is.na(NotHatched)
+  )
+  if (nrow(sub) < 5) {
+    stop(sprintf(
+      "Pas assez de données (%d lignes) pour fit HatchingSuccess sur %s.",
+      nrow(sub), species
+    ))
+  }
+
+  init_par <- c(S.low = 0.5, S.high = 0.3, P.low = 25, deltaP = 10, MaxHS = 0.8)
+  # hessian = FALSE : la hessienne est parfois singulière sur certaines
+  # populations ; on fait sans et on renverra une CI nulle si besoin.
+  model <- HatchingSuccess.fit(
+    par = init_par,
+    data = sub,
+    column.Incubation.temperature = "Incubation.temperature.set",
+    column.Hatched = "Hatched",
+    column.NotHatched = "NotHatched",
+    hessian = FALSE
+  )
+
+  assign(key, model, envir = .cache)
+  model
+}
+
 # --- Routes -----------------------------------------------------------------
 
 #* @apiTitle Emergo R Service
@@ -117,6 +156,36 @@ function(temperature,
       maleFrequency = unname(pred["50%", 1]),
       low = unname(pred["2.5%", 1]),
       high = unname(pred["97.5%", 1])
+    )
+  }, error = function(e) {
+    res$status <- 500
+    list(error = as.character(e$message))
+  })
+}
+
+#* Prédit le succès d'éclosion à une température constante
+#* @param temperature:numeric Température en °C (15..40)
+#* @param species:character Espèce (defaut: Caretta caretta)
+#* @serializer json
+#* @get /hatching-success
+function(temperature,
+         species = "Caretta caretta",
+         res) {
+  t <- suppressWarnings(as.numeric(temperature))
+  if (is.na(t) || t < 15 || t > 40) {
+    res$status <- 400
+    return(list(error = "temperature doit être numérique entre 15 et 40"))
+  }
+
+  tryCatch({
+    model <- fit_hatching(species)
+    # Sans hessian, pas de replicates possibles : on sort juste le point estimate.
+    pred <- HatchingSuccess.model(par = model$par, temperature = t)
+
+    list(
+      temperature = t,
+      species = species,
+      hatchingSuccess = unname(as.numeric(pred[1]))
     )
   }, error = function(e) {
     res$status <- 500

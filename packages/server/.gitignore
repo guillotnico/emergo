@@ -1,0 +1,8 @@
+.dart_tool/
+.packages
+build/
+log/
+
+# Les mots de passe locaux ne doivent pas être commit en production —
+# ici en dev on les laisse pour simplifier, à adapter selon ton besoin.
+# config/passwords.yaml

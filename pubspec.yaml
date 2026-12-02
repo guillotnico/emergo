@@ -1,0 +1,71 @@
+name: emergo_workspace
+description: Monorepo Emergo, mobile, dashboard web, API Serverpod.
+publish_to: none
+version: 0.0.0
+
+environment:
+  sdk: ^3.8.0
+
+dev_dependencies:
+  melos: ^8.10.1
+
+workspace:
+  - packages/core
+  - packages/ui_kit
+  - packages/client
+  - packages/features_shared
+  - packages/mobile
+  - packages/dashboard
+
+melos:
+  ide:
+    intellij:
+      enabled: true
+      moduleNamePrefix: "emergo_"
+
+  command:
+    bootstrap:
+      runPubGetInParallel: true
+    version:
+      linkToCommits: false
+      workspaceChangelog: true
+
+  scripts:
+    analyze:
+      description: Analyse statique sur tous les packages
+      exec: dart analyze .
+
+    format:
+      description: Format Dart sur tous les packages
+      exec: dart format .
+
+    format:check:
+      description: Vérifie le formatage sans modifier
+      exec: dart format --set-exit-if-changed .
+
+    gen:
+      description: Génère le code (freezed, riverpod_generator, json_serializable)
+      exec: dart run build_runner build
+      packageFilters:
+        dependsOn:
+          - build_runner
+
+    gen:watch:
+      description: build_runner watch sur tous les packages concernés
+      exec: dart run build_runner watch
+      packageFilters:
+        dependsOn:
+          - build_runner
+
+    clean:apps:
+      description: flutter clean sur mobile et dashboard
+      run: melos exec --fail-fast -- "flutter clean"
+      packageFilters:
+        flutter: true
+        scope:
+          - emergo
+          - dashboard
+
+    serverpod:gen:
+      description: Génère le protocole Serverpod (côté server)
+      run: cd packages/server && serverpod generate

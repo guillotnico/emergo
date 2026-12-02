@@ -1,0 +1,28 @@
+apiServer:
+  port: 8080
+  publicHost: staging.api.emergo.app
+  publicPort: 443
+  publicScheme: https
+
+insightsServer:
+  port: 8081
+  publicHost: staging.insights.emergo.app
+  publicPort: 443
+  publicScheme: https
+
+webServer:
+  port: 8082
+  publicHost: staging.web.emergo.app
+  publicPort: 443
+  publicScheme: https
+
+database:
+  host: localhost
+  port: 5432
+  name: emergo
+  user: postgres
+
+redis:
+  enabled: false
+  host: localhost
+  port: 6379

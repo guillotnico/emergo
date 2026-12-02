@@ -1,0 +1,8 @@
+class: SexRatioPrediction
+fields:
+  temperatureCelsius: double
+  species: String
+  rmu: String
+  maleFrequency: double
+  maleFrequencyLow: double
+  maleFrequencyHigh: double

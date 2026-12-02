@@ -1,0 +1,10 @@
+class: Nest
+table: nest
+fields:
+  label: String
+  layingDate: DateTime
+  predictedHatchDate: DateTime?
+  temperatureSamplesJson: String?
+indexes:
+  nest_laying_date_idx:
+    fields: layingDate

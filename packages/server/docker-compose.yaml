@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16-bookworm
+    ports:
+      - '8090:5432'
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: emergo
+      POSTGRES_PASSWORD: CHANGE_ME_LOCAL_DEV_DB_PASSWORD
+    volumes:
+      - emergo_postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:7
+    ports:
+      - '8091:6379'
+    command: redis-server --requirepass CHANGE_ME_LOCAL_DEV_REDIS_PASSWORD
+    restart: unless-stopped
+
+  r_service:
+    build:
+      context: ../r_service
+      dockerfile: Dockerfile
+    image: emergo-r-service:latest
+    container_name: emergo-r-service
+    ports:
+      - '8100:8000'
+    restart: unless-stopped
+
+volumes:
+  emergo_postgres:

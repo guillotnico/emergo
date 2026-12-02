@@ -1,0 +1,9 @@
+type: server
+
+client_package_path: ../client
+server_package: emergo_server
+dart_client_package: emergo_client
+
+modules:
+  serverpod:
+    nickname: serverpod

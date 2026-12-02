@@ -1,0 +1,85 @@
+# Misc
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IDE
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+
+# Dart / Flutter / Pub
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+**/build/
+**/coverage/
+
+# Melos
+.fvm/
+pubspec_overrides.yaml
+
+# Symbolication / obfuscation
+app.*.symbols
+app.*.map.json
+
+# Android artifacts
+**/android/app/debug
+**/android/app/profile
+**/android/app/release
+**/android/.gradle
+**/android/captures/
+**/android/gradlew
+**/android/gradlew.bat
+**/android/local.properties
+**/android/**/GeneratedPluginRegistrant.java
+**/android/key.properties
+
+# iOS / macOS
+**/ios/**/dgph
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/App.framework
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/app.flx
+**/ios/Flutter/app.zip
+**/ios/Flutter/flutter_assets/
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/ServiceDefinitions.json
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/macos/Flutter/GeneratedPluginRegistrant.swift
+**/macos/Flutter/ephemeral/
+
+# Widget Preview
+.widget_preview/
+
+# Serverpod
+**/packages/server/log/
+**/packages/server/.dart_tool/
+**/packages/server/bin/main.dart.orig
+**/packages/server/passwords.yaml.bak
+
+# Generated Serverpod code is committed intentionally
+# (remove this comment block if you prefer to re-generate on CI)
+
+# Project exclude paths
+/packages/mobile/ios/Flutter/
+/packages/mobile/macos/Flutter/

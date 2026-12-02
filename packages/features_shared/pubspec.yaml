@@ -1,0 +1,32 @@
+name: features_shared
+description: Features réutilisables entre mobile et dashboard (auth, etc.) en clean archi.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+
+environment:
+  sdk: ^3.8.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  riverpod_annotation: ^4.0.8
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.12.0
+  meta: ^1.16.0
+
+  core:
+    path: ../core
+  ui_kit:
+    path: ../ui_kit
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.17.1
+  freezed: ^4.0.3
+  riverpod_generator: ^4.0.10
+  json_serializable: ^6.15.2

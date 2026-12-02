@@ -26,6 +26,9 @@ services:
     container_name: emergo-r-service
     ports:
       - '8100:8000'
+    volumes:
+      # bind-mount pour itérer sur les routes plumber sans rebuild image
+      - ../r_service/plumber.R:/app/plumber.R:ro
     restart: unless-stopped
 
 volumes:

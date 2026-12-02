@@ -100,11 +100,14 @@ class RService {
     if (value == null) return null;
     if (value is List) {
       if (value.isEmpty) return null;
-      final first = value.first;
-      if (first == null) return null;
-      return (first as num).toDouble();
+      return _firstDoubleOrNull(value.first);
     }
     if (value is num) return value.toDouble();
+    if (value is String) {
+      // R sérialise souvent NA et NaN en chaîne JSON plutôt qu'en null.
+      if (value.isEmpty || value == 'NA' || value == 'NaN') return null;
+      return double.tryParse(value);
+    }
     return null;
   }
 
@@ -145,6 +148,56 @@ class RService {
       trtCelsius: _firstDouble(body['trt']),
       trtLowCelsius: _firstDouble(body['trtLow']),
       trtHighCelsius: _firstDouble(body['trtHigh']),
+    );
+  }
+
+  Future<SeasonSimulationResult> simulateSeason({
+    required List<({int minutesFromStart, double temperatureCelsius})> readings,
+    required String species,
+    required String rmu,
+    int skipHours = 48,
+  }) async {
+    final payload = <String, dynamic>{
+      'species': species,
+      'rmu': rmu,
+      'skipHours': skipHours,
+      'readings': [
+        for (final r in readings)
+          {
+            'minutesFromStart': r.minutesFromStart,
+            'temperatureCelsius': r.temperatureCelsius,
+          }
+      ],
+    };
+    final body = await _postJson(
+      '/season/simulate',
+      payload,
+      timeout: const Duration(minutes: 3),
+    );
+    final pointsJson = body['points'];
+    if (pointsJson is! List) {
+      throw const RServiceException('Format inattendu côté R (points manquants)');
+    }
+    final points = <SeasonPointResult>[];
+    for (final p in pointsJson) {
+      final m = p as Map<String, dynamic>;
+      points.add(
+        SeasonPointResult(
+          layingMinuteFromStart: _firstDouble(m['layingMinuteFromStart']),
+          incubationLengthMinutes:
+              _firstDoubleOrNull(m['incubationLengthMinutes']),
+          tspTemperatureCelsius: _firstDoubleOrNull(m['tspTemperatureCelsius']),
+          maleFrequency: _firstDoubleOrNull(m['maleFrequency']),
+        ),
+      );
+    }
+    return SeasonSimulationResult(
+      species: _firstString(body['species']),
+      rmu: _firstString(body['rmu']),
+      skipHours: _firstInt(body['skipHours']),
+      inputPoints: _firstInt(body['inputPoints']),
+      pointCount: _firstInt(body['pointCount']),
+      points: points,
     );
   }
 
@@ -236,6 +289,38 @@ class PivotResult {
   final double trtCelsius;
   final double trtLowCelsius;
   final double trtHighCelsius;
+}
+
+class SeasonPointResult {
+  const SeasonPointResult({
+    required this.layingMinuteFromStart,
+    required this.incubationLengthMinutes,
+    required this.tspTemperatureCelsius,
+    required this.maleFrequency,
+  });
+
+  final double layingMinuteFromStart;
+  final double? incubationLengthMinutes;
+  final double? tspTemperatureCelsius;
+  final double? maleFrequency;
+}
+
+class SeasonSimulationResult {
+  const SeasonSimulationResult({
+    required this.species,
+    required this.rmu,
+    required this.skipHours,
+    required this.inputPoints,
+    required this.pointCount,
+    required this.points,
+  });
+
+  final String species;
+  final String rmu;
+  final int skipHours;
+  final int inputPoints;
+  final int pointCount;
+  final List<SeasonPointResult> points;
 }
 
 class NestAnalysisResult {

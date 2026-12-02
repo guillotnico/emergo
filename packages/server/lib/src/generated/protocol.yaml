@@ -2,5 +2,7 @@ greeting:
   - hello:
 nests:
   - analyze:
+season:
+  - simulate:
 sexRatio:
   - predict:

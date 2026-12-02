@@ -1,0 +1,6 @@
+class: SeasonPoint
+fields:
+  layingMinuteFromStart: double
+  incubationLengthMinutes: double?
+  tspTemperatureCelsius: double?
+  maleFrequency: double?

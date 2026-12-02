@@ -14,6 +14,8 @@ import 'dart:async' as _ida;
 
 import 'package:emergo_client/src/protocol/nest_analysis.dart' as _izwcrzu1;
 import 'package:emergo_client/src/protocol/nest_reading.dart' as _iu5qz5bg;
+import 'package:emergo_client/src/protocol/season_reading.dart' as _i5d59xef;
+import 'package:emergo_client/src/protocol/season_simulation.dart' as _iwo2qa11;
 import 'package:emergo_client/src/protocol/sex_ratio_prediction.dart'
     as _ixrt2xft;
 import 'package:http/http.dart' as _i85jenna;
@@ -50,6 +52,30 @@ class EndpointNests extends _isc.EndpointRef {
     'species': species,
     'rmu': rmu,
   });
+}
+
+/// {@category Endpoint}
+class EndpointSeason extends _isc.EndpointRef {
+  EndpointSeason(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'season';
+
+  _ida.Future<_iwo2qa11.SeasonSimulation> simulate({
+    required List<_i5d59xef.SeasonReading> readings,
+    String? species,
+    String? rmu,
+    int? skipHours,
+  }) => caller.callServerEndpoint<_iwo2qa11.SeasonSimulation>(
+    'season',
+    'simulate',
+    {
+      'readings': readings,
+      'species': species,
+      'rmu': rmu,
+      'skipHours': skipHours,
+    },
+  );
 }
 
 /// {@category Endpoint}
@@ -94,6 +120,7 @@ class Client extends _isc.ServerpodClientShared {
        ) {
     greeting = EndpointGreeting(this);
     nests = EndpointNests(this);
+    season = EndpointSeason(this);
     sexRatio = EndpointSexRatio(this);
   }
 
@@ -101,12 +128,15 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointNests nests;
 
+  late final EndpointSeason season;
+
   late final EndpointSexRatio sexRatio;
 
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
     'greeting': greeting,
     'nests': nests,
+    'season': season,
     'sexRatio': sexRatio,
   };
 

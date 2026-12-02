@@ -33,6 +33,11 @@ class HomePage extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.sm),
             OutlinedButton(
+              onPressed: () => context.push(AppRoutes.seasonSimulation),
+              child: const Text('Simuler une saison'),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            OutlinedButton(
               onPressed: () => context.push(AppRoutes.sexRatio),
               child: const Text('Prédire un sex-ratio (température constante)'),
             ),

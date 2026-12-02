@@ -1,0 +1,4 @@
+class: SeasonReading
+fields:
+  minutesFromStart: int
+  temperatureCelsius: double

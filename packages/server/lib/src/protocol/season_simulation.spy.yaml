@@ -1,0 +1,8 @@
+class: SeasonSimulation
+fields:
+  species: String
+  rmu: String
+  skipHours: int
+  inputPoints: int
+  pointCount: int
+  points: List<SeasonPoint>

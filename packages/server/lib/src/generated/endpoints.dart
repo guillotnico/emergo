@@ -11,9 +11,11 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:emergo_server/src/generated/nest_reading.dart' as _ia26uoaj;
+import 'package:emergo_server/src/generated/season_reading.dart' as _ifchqvuo;
 import 'package:serverpod/serverpod.dart' as _is;
 import '../endpoints/greeting_endpoint.dart' as _imlzn9oq;
 import '../endpoints/nests_endpoint.dart' as _idi938pn;
+import '../endpoints/season_endpoint.dart' as _i0aubc3j;
 import '../endpoints/sex_ratio_endpoint.dart' as _iii1pvs6;
 
 class Endpoints extends _is.EndpointDispatch {
@@ -35,6 +37,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'nests',
+          null,
+        ),
+      'season': _i0aubc3j.SeasonEndpoint()
+        ..initialize(
+          server,
+          'season',
           null,
         ),
       'sexRatio': _iii1pvs6.SexRatioEndpoint()
@@ -106,6 +114,48 @@ class Endpoints extends _is.EndpointDispatch {
             readings: params['readings'],
             species: params['species'],
             rmu: params['rmu'],
+          ),
+        )
+      },
+    );
+    connectors['season'] = _is.EndpointConnector(
+      name: 'season',
+      endpoint: endpoints['season']!,
+      methodConnectors: {
+        'simulate': _is.MethodConnector(
+          name: 'simulate',
+          params: {
+            'readings': _is.ParameterDescription(
+              name: 'readings',
+              type: _is.getType<List<_ifchqvuo.SeasonReading>>(),
+              nullable: false,
+            ),
+            'species': _is.ParameterDescription(
+              name: 'species',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'rmu': _is.ParameterDescription(
+              name: 'rmu',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'skipHours': _is.ParameterDescription(
+              name: 'skipHours',
+              type: _is.getType<int?>(),
+              nullable: true,
+            ),
+          },
+          call: (
+            _is.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['season'] as _i0aubc3j.SeasonEndpoint).simulate(
+            session,
+            readings: params['readings'],
+            species: params['species'],
+            rmu: params['rmu'],
+            skipHours: params['skipHours'],
           ),
         )
       },

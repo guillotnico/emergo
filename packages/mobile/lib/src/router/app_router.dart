@@ -7,6 +7,7 @@ import '../features/nest_analysis/presentation/pages/nest_analysis_page.dart';
 import '../features/nests/presentation/pages/nest_detail_page.dart';
 import '../features/nests/presentation/pages/nests_page.dart';
 import '../features/settings/presentation/pages/settings_page.dart';
+import '../features/season_simulation/presentation/pages/season_simulation_page.dart';
 import '../features/sex_ratio/presentation/pages/sex_ratio_page.dart';
 import 'routes.dart';
 
@@ -44,6 +45,10 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: AppRoutes.nestAnalysis,
         builder: (context, state) => const NestAnalysisPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.seasonSimulation,
+        builder: (context, state) => const SeasonSimulationPage(),
       ),
     ],
   );

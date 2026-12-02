@@ -14,6 +14,7 @@ import 'package:emergo_server/src/generated/nest_reading.dart' as _ia26uoaj;
 import 'package:emergo_server/src/generated/season_reading.dart' as _ifchqvuo;
 import 'package:serverpod/serverpod.dart' as _is;
 import '../endpoints/greeting_endpoint.dart' as _imlzn9oq;
+import '../endpoints/hatching_success_endpoint.dart' as _iw1t6ez7;
 import '../endpoints/nests_endpoint.dart' as _idi938pn;
 import '../endpoints/season_endpoint.dart' as _i0aubc3j;
 import '../endpoints/sex_ratio_endpoint.dart' as _iii1pvs6;
@@ -31,6 +32,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'greeting',
+          null,
+        ),
+      'hatchingSuccess': _iw1t6ez7.HatchingSuccessEndpoint()
+        ..initialize(
+          server,
+          'hatchingSuccess',
           null,
         ),
       'nests': _idi938pn.NestsEndpoint()
@@ -72,6 +79,38 @@ class Endpoints extends _is.EndpointDispatch {
               (endpoints['greeting'] as _imlzn9oq.GreetingEndpoint).hello(
             session,
             params['name'],
+          ),
+        )
+      },
+    );
+    connectors['hatchingSuccess'] = _is.EndpointConnector(
+      name: 'hatchingSuccess',
+      endpoint: endpoints['hatchingSuccess']!,
+      methodConnectors: {
+        'predict': _is.MethodConnector(
+          name: 'predict',
+          params: {
+            'temperatureCelsius': _is.ParameterDescription(
+              name: 'temperatureCelsius',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+            'species': _is.ParameterDescription(
+              name: 'species',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call: (
+            _is.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['hatchingSuccess']
+                      as _iw1t6ez7.HatchingSuccessEndpoint)
+                  .predict(
+            session,
+            temperatureCelsius: params['temperatureCelsius'],
+            species: params['species'],
           ),
         )
       },

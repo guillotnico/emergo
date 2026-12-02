@@ -1,0 +1,5 @@
+class: HatchingSuccessPrediction
+fields:
+  temperatureCelsius: double
+  species: String
+  hatchingSuccess: double

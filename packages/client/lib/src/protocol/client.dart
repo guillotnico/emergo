@@ -12,6 +12,8 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
 
+import 'package:emergo_client/src/protocol/hatching_success_prediction.dart'
+    as _ivf69t8x;
 import 'package:emergo_client/src/protocol/nest_analysis.dart' as _izwcrzu1;
 import 'package:emergo_client/src/protocol/nest_reading.dart' as _iu5qz5bg;
 import 'package:emergo_client/src/protocol/season_reading.dart' as _i5d59xef;
@@ -32,6 +34,23 @@ class EndpointGreeting extends _isc.EndpointRef {
 
   _ida.Future<String> hello(String name) =>
       caller.callServerEndpoint<String>('greeting', 'hello', {'name': name});
+}
+
+/// {@category Endpoint}
+class EndpointHatchingSuccess extends _isc.EndpointRef {
+  EndpointHatchingSuccess(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'hatchingSuccess';
+
+  _ida.Future<_ivf69t8x.HatchingSuccessPrediction> predict({
+    required double temperatureCelsius,
+    String? species,
+  }) => caller.callServerEndpoint<_ivf69t8x.HatchingSuccessPrediction>(
+    'hatchingSuccess',
+    'predict',
+    {'temperatureCelsius': temperatureCelsius, 'species': species},
+  );
 }
 
 /// {@category Endpoint}
@@ -119,12 +138,15 @@ class Client extends _isc.ServerpodClientShared {
          httpClientOverride: httpClientOverride,
        ) {
     greeting = EndpointGreeting(this);
+    hatchingSuccess = EndpointHatchingSuccess(this);
     nests = EndpointNests(this);
     season = EndpointSeason(this);
     sexRatio = EndpointSexRatio(this);
   }
 
   late final EndpointGreeting greeting;
+
+  late final EndpointHatchingSuccess hatchingSuccess;
 
   late final EndpointNests nests;
 
@@ -135,6 +157,7 @@ class Client extends _isc.ServerpodClientShared {
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
     'greeting': greeting,
+    'hatchingSuccess': hatchingSuccess,
     'nests': nests,
     'season': season,
     'sexRatio': sexRatio,

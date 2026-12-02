@@ -131,6 +131,21 @@ class RService {
     );
   }
 
+  Future<HatchingSuccessResult> predictHatchingSuccess({
+    required double temperatureCelsius,
+    required String species,
+  }) async {
+    final body = await _get('/hatching-success', query: {
+      'temperature': temperatureCelsius.toString(),
+      'species': species,
+    });
+    return HatchingSuccessResult(
+      temperatureCelsius: _firstDouble(body['temperature']),
+      species: _firstString(body['species']),
+      hatchingSuccess: _firstDouble(body['hatchingSuccess']),
+    );
+  }
+
   Future<PivotResult> getPivot({
     required String species,
     required String rmu,
@@ -271,6 +286,18 @@ class SexRatioResult {
   final double maleFrequency;
   final double maleFrequencyLow;
   final double maleFrequencyHigh;
+}
+
+class HatchingSuccessResult {
+  const HatchingSuccessResult({
+    required this.temperatureCelsius,
+    required this.species,
+    required this.hatchingSuccess,
+  });
+
+  final double temperatureCelsius;
+  final String species;
+  final double hatchingSuccess;
 }
 
 class PivotResult {

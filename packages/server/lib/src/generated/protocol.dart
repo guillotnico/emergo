@@ -15,6 +15,7 @@ import 'package:emergo_server/src/generated/nest_reading.dart' as _ia26uoaj;
 import 'package:emergo_server/src/generated/season_reading.dart' as _ifchqvuo;
 import 'package:serverpod/protocol.dart' as _isp;
 import 'package:serverpod/serverpod.dart' as _is;
+import 'hatching_success_prediction.dart' as _i4scetg6;
 import 'nest.dart' as _i6fhmjbs;
 import 'nest_analysis.dart' as _ifrlvz7g;
 import 'nest_reading.dart' as _iowmpkqx;
@@ -22,6 +23,7 @@ import 'season_point.dart' as _iezg90em;
 import 'season_reading.dart' as _i96buima;
 import 'season_simulation.dart' as _i7f6j451;
 import 'sex_ratio_prediction.dart' as _ioqlzjrp;
+export 'hatching_success_prediction.dart';
 export 'nest.dart';
 export 'nest_analysis.dart';
 export 'nest_reading.dart';
@@ -43,6 +45,7 @@ class Protocol extends _is.DatabaseSerializationManager
       _is.ProtocolDeserialization.cached(
         this,
         types: const [
+          _is.getType<_i4scetg6.HatchingSuccessPrediction>,
           _is.getType<_i6fhmjbs.Nest>,
           _is.getType<_ifrlvz7g.NestAnalysis>,
           _is.getType<_iowmpkqx.NestReading>,
@@ -50,6 +53,7 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_i96buima.SeasonReading>,
           _is.getType<_i7f6j451.SeasonSimulation>,
           _is.getType<_ioqlzjrp.SexRatioPrediction>,
+          _is.getType<_i4scetg6.HatchingSuccessPrediction?>,
           _is.getType<_i6fhmjbs.Nest?>,
           _is.getType<_ifrlvz7g.NestAnalysis?>,
           _is.getType<_iowmpkqx.NestReading?>,
@@ -63,6 +67,7 @@ class Protocol extends _is.DatabaseSerializationManager
         ],
         modules: const [_isp.Protocol.new],
         classNames: const [
+          'HatchingSuccessPrediction',
           'Nest',
           'NestAnalysis',
           'NestReading',
@@ -161,6 +166,9 @@ class Protocol extends _is.DatabaseSerializationManager
       }
     }
 
+    if (t == _i4scetg6.HatchingSuccessPrediction) {
+      return _i4scetg6.HatchingSuccessPrediction.fromJson(data) as T;
+    }
     if (t == _i6fhmjbs.Nest) {
       return _i6fhmjbs.Nest.fromJson(data) as T;
     }
@@ -181,6 +189,11 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _ioqlzjrp.SexRatioPrediction) {
       return _ioqlzjrp.SexRatioPrediction.fromJson(data) as T;
+    }
+    if (t == _is.getType<_i4scetg6.HatchingSuccessPrediction?>()) {
+      return (data != null
+          ? _i4scetg6.HatchingSuccessPrediction.fromJson(data)
+          : null) as T;
     }
     if (t == _is.getType<_i6fhmjbs.Nest?>()) {
       return (data != null ? _i6fhmjbs.Nest.fromJson(data) : null) as T;
@@ -236,6 +249,7 @@ class Protocol extends _is.DatabaseSerializationManager
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _i4scetg6.HatchingSuccessPrediction => 'HatchingSuccessPrediction',
       _i6fhmjbs.Nest => 'Nest',
       _ifrlvz7g.NestAnalysis => 'NestAnalysis',
       _iowmpkqx.NestReading => 'NestReading',
@@ -257,6 +271,8 @@ class Protocol extends _is.DatabaseSerializationManager
     }
 
     switch (data) {
+      case _i4scetg6.HatchingSuccessPrediction():
+        return 'HatchingSuccessPrediction';
       case _i6fhmjbs.Nest():
         return 'Nest';
       case _ifrlvz7g.NestAnalysis():
@@ -284,6 +300,9 @@ class Protocol extends _is.DatabaseSerializationManager
     var dataClassName = data['className'];
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
+    }
+    if (dataClassName == 'HatchingSuccessPrediction') {
+      return deserialize<_i4scetg6.HatchingSuccessPrediction>(data['data']);
     }
     if (dataClassName == 'Nest') {
       return deserialize<_i6fhmjbs.Nest>(data['data']);

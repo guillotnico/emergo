@@ -29,22 +29,32 @@ class HomePage extends ConsumerWidget {
             const Spacer(),
             PrimaryButton(
               label: 'Analyser un nid',
+              icon: Icons.biotech_outlined,
               onPressed: () => context.push(AppRoutes.nestAnalysis),
             ),
-            const SizedBox(height: AppSpacing.sm),
-            OutlinedButton(
+            const SizedBox(height: AppSpacing.md),
+            OutlinedButton.icon(
               onPressed: () => context.push(AppRoutes.seasonSimulation),
-              child: const Text('Simuler une saison'),
+              icon: const Icon(Icons.calendar_month_outlined),
+              label: const Text('Simuler une saison'),
             ),
             const SizedBox(height: AppSpacing.sm),
-            OutlinedButton(
+            OutlinedButton.icon(
               onPressed: () => context.push(AppRoutes.sexRatio),
-              child: const Text('Prédire un sex-ratio (température constante)'),
+              icon: const Icon(Icons.thermostat_outlined),
+              label: const Text('Prédire un sex-ratio'),
             ),
             const SizedBox(height: AppSpacing.sm),
-            TextButton(
+            OutlinedButton.icon(
+              onPressed: () => context.push(AppRoutes.hatchingSuccess),
+              icon: const Icon(Icons.egg_alt_outlined),
+              label: const Text('Prédire le succès d\'éclosion'),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            TextButton.icon(
               onPressed: () => context.push(AppRoutes.nests),
-              child: const Text('Voir mes nids (WIP)'),
+              icon: const Icon(Icons.list_alt_outlined, size: 20),
+              label: const Text('Voir mes nids (WIP)'),
             ),
           ],
         ),

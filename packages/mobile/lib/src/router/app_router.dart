@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../features/hatching_success/presentation/pages/hatching_success_page.dart';
 import '../features/home/presentation/pages/home_page.dart';
 import '../features/nest_analysis/presentation/pages/nest_analysis_page.dart';
 import '../features/nests/presentation/pages/nest_detail_page.dart';
@@ -49,6 +50,10 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: AppRoutes.seasonSimulation,
         builder: (context, state) => const SeasonSimulationPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.hatchingSuccess,
+        builder: (context, state) => const HatchingSuccessPage(),
       ),
     ],
   );

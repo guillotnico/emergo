@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../../router/routes.dart';
+import '../../../../shared/widgets/app_app_bar.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
@@ -11,7 +12,7 @@ class HomePage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Emergo')),
+      appBar: const AppAppBar(title: 'Emergo', showBack: false),
       body: Padding(
         padding: const EdgeInsets.all(AppSpacing.lg),
         child: Column(
@@ -28,16 +29,16 @@ class HomePage extends ConsumerWidget {
             const Spacer(),
             PrimaryButton(
               label: 'Analyser un nid',
-              onPressed: () => context.go(AppRoutes.nestAnalysis),
+              onPressed: () => context.push(AppRoutes.nestAnalysis),
             ),
             const SizedBox(height: AppSpacing.sm),
             OutlinedButton(
-              onPressed: () => context.go(AppRoutes.sexRatio),
+              onPressed: () => context.push(AppRoutes.sexRatio),
               child: const Text('Prédire un sex-ratio (température constante)'),
             ),
             const SizedBox(height: AppSpacing.sm),
             TextButton(
-              onPressed: () => context.go(AppRoutes.nests),
+              onPressed: () => context.push(AppRoutes.nests),
               child: const Text('Voir mes nids (WIP)'),
             ),
           ],

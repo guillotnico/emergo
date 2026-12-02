@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_kit/ui_kit.dart';
 
+import '../../../../shared/widgets/app_app_bar.dart';
 import '../../domain/entities/sex_ratio_prediction.dart';
 import '../providers/sex_ratio_providers.dart';
 import '../widgets/sex_ratio_result_card.dart';
@@ -27,7 +28,7 @@ class _SexRatioPageState extends ConsumerState<SexRatioPage> {
   Widget build(BuildContext context) {
     final state = ref.watch(sexRatioControllerProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Sex-ratio')),
+      appBar: const AppAppBar(title: 'Sex-ratio'),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.lg),

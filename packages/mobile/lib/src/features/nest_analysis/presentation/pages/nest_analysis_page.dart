@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_kit/ui_kit.dart';
 
+import '../../../../shared/widgets/app_app_bar.dart';
 import '../../domain/entities/nest_analysis.dart';
 import '../../domain/entities/nest_reading.dart';
 import '../providers/nest_analysis_providers.dart';
@@ -77,7 +78,7 @@ class _NestAnalysisPageState extends ConsumerState<NestAnalysisPage> {
   Widget build(BuildContext context) {
     final state = ref.watch(nestAnalysisControllerProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Analyse d\'un nid')),
+      appBar: const AppAppBar(title: 'Analyse d\'un nid'),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(AppSpacing.lg),

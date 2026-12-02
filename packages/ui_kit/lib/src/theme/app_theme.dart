@@ -23,6 +23,19 @@ abstract final class AppTheme {
         bodyMedium: AppTextStyles.bodyMedium,
         labelLarge: AppTextStyles.labelLarge,
       ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: AppColors.primary,
+        foregroundColor: AppColors.onPrimary,
+        surfaceTintColor: Colors.transparent,
+        iconTheme: IconThemeData(color: AppColors.onPrimary),
+        actionsIconTheme: IconThemeData(color: AppColors.onPrimary),
+        titleTextStyle: TextStyle(
+          color: AppColors.onPrimary,
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+        ),
+        elevation: 0,
+      ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size(0, 48),

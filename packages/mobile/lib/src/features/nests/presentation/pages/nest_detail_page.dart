@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:ui_kit/ui_kit.dart';
 
+import '../../../../shared/widgets/app_app_bar.dart';
 import '../providers/nests_providers.dart';
 
 class NestDetailPage extends ConsumerWidget {
@@ -13,7 +14,7 @@ class NestDetailPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final nestAsync = ref.watch(nestByIdProvider(nestId));
     return Scaffold(
-      appBar: AppBar(title: const Text('Détail du nid')),
+      appBar: const AppAppBar(title: 'Détail du nid'),
       body: nestAsync.when(
         loading: () => const LoadingIndicator(),
         error: (e, _) => Center(child: Text('Erreur : $e')),

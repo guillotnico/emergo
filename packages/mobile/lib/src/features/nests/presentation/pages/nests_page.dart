@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ui_kit/ui_kit.dart';
 
+import '../../../../shared/widgets/app_app_bar.dart';
 import '../providers/nests_providers.dart';
 
 class NestsPage extends ConsumerWidget {
@@ -12,7 +13,7 @@ class NestsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final nestsAsync = ref.watch(nestsProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Mes nids')),
+      appBar: const AppAppBar(title: 'Mes nids'),
       body: nestsAsync.when(
         loading: () => const LoadingIndicator(label: 'Chargement des nids'),
         error: (e, _) => Center(child: Text('Erreur : $e')),
@@ -25,7 +26,7 @@ class NestsPage extends ConsumerWidget {
             return ListTile(
               title: Text(nest.label),
               subtitle: Text('Pondu le ${nest.layingDate.toIso8601String()}'),
-              onTap: () => context.go('/nests/${nest.id}'),
+              onTap: () => context.push('/nests/${nest.id}'),
             );
           },
         ),

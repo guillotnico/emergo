@@ -423,3 +423,217 @@ function(species = "Eretmochelys imbricata",
     list(error = as.character(e$message))
   })
 }
+
+# ---- Outils datalogger -----------------------------------------------------
+
+#* Largeur de l'IC95 d'une moyenne de température selon le logger
+#* @param maxTimeMinutes:numeric Durée totale d'enregistrement en minutes
+#* @param sampleRateMinutes:numeric Intervalle entre deux mesures en minutes
+#* @param accuracyCelsius:numeric Précision du logger en °C
+#* @param resolutionCelsius:numeric Résolution du logger en °C
+#* @serializer json
+#* @get /datalogger/uncertainty
+function(maxTimeMinutes,
+         sampleRateMinutes,
+         accuracyCelsius = 0.5,
+         resolutionCelsius = 1,
+         res) {
+  max_t <- suppressWarnings(as.numeric(maxTimeMinutes))
+  rate  <- suppressWarnings(as.numeric(sampleRateMinutes))
+  acc   <- suppressWarnings(as.numeric(accuracyCelsius))
+  resn  <- suppressWarnings(as.numeric(resolutionCelsius))
+
+  if (any(is.na(c(max_t, rate, acc, resn)))) {
+    res$status <- 400
+    return(list(error = "paramètres numériques invalides"))
+  }
+  if (max_t <= 0 || rate <= 0 || acc <= 0 || resn <= 0) {
+    res$status <- 400
+    return(list(error = "toutes les valeurs doivent être strictement positives"))
+  }
+
+  tryCatch({
+    set.seed(42)
+    width <- uncertainty.datalogger(
+      max.time       = max_t,
+      sample.rate    = rate,
+      accuracy       = acc,
+      resolution     = resn,
+      replicates     = 10000,
+      method         = function(x) 2 * qnorm(0.975) * sd(x)
+    )
+    list(
+      maxTimeMinutes     = max_t,
+      sampleRateMinutes  = rate,
+      accuracyCelsius    = acc,
+      resolutionCelsius  = resn,
+      widthCelsius       = unname(as.numeric(width))
+    )
+  }, error = function(e) {
+    res$status <- 500
+    list(error = as.character(e$message))
+  })
+}
+
+#* Corrige une série de températures d'un logger à partir de points étalons
+#*
+#* Corps JSON attendu :
+#* {
+#*   "pairs": [ {"controlCelsius": 20, "readCelsius": 20.3}, ... ],
+#*   "series": [ {"minutesFromStart": 0, "readCelsius": 28.5}, ... ]
+#* }
+#* @serializer json
+#* @post /datalogger/calibrate
+function(req, res) {
+  body <- tryCatch(
+    jsonlite::fromJSON(req$postBody, simplifyVector = FALSE),
+    error = function(e) NULL
+  )
+  if (is.null(body) || is.null(body$pairs) || length(body$pairs) < 3) {
+    res$status <- 400
+    return(list(error = "au moins 3 pairs (controlCelsius, readCelsius) nécessaires"))
+  }
+  if (is.null(body$series) || length(body$series) < 1) {
+    res$status <- 400
+    return(list(error = "series vide"))
+  }
+
+  tryCatch({
+    control <- vapply(body$pairs,
+                      function(r) as.numeric(r$controlCelsius), numeric(1))
+    read    <- vapply(body$pairs,
+                      function(r) as.numeric(r$readCelsius), numeric(1))
+    minutes <- vapply(body$series,
+                      function(r) as.integer(r$minutesFromStart), integer(1))
+    reads   <- vapply(body$series,
+                      function(r) as.numeric(r$readCelsius), numeric(1))
+
+    if (any(is.na(c(control, read, reads))) || any(is.na(minutes))) {
+      res$status <- 400
+      return(list(error = "valeurs numériques invalides dans pairs ou series"))
+    }
+
+    out <- calibrate.datalogger(
+      control.temperatures = control,
+      read.temperatures    = read,
+      temperatures.series  = reads,
+      gam                  = TRUE,
+      se.fit               = TRUE
+    )
+
+    # Avec se.fit=TRUE, out est une liste avec $fit et $se.fit
+    fit_v <- if (is.list(out)) as.numeric(out$fit) else as.numeric(out)
+    se_v  <- if (is.list(out)) as.numeric(out$se.fit) else rep(NA_real_, length(fit_v))
+
+    corrected <- lapply(seq_along(minutes), function(i) {
+      list(
+        minutesFromStart   = minutes[i],
+        temperatureCelsius = fit_v[i],
+        seCelsius          = se_v[i]
+      )
+    })
+
+    list(
+      pairCount      = length(control),
+      seriesCount    = length(minutes),
+      corrected      = corrected
+    )
+  }, error = function(e) {
+    res$status <- 500
+    list(error = as.character(e$message))
+  })
+}
+
+#* Détecte les périodes de mouvement à partir d'une série accéléromètre
+#*
+#* Corps JSON attendu :
+#* {
+#*   "readings": [
+#*     {"secondsFromStart": 0, "x": 0.02, "y": -0.01, "z": 0.98},
+#*     ...
+#*   ],
+#*   "daysQuiet": 2,          (optionnel, défaut 2)
+#*   "skipDays": 0.5,         (optionnel, défaut 0.5)
+#*   "k": 4,                   (optionnel, SD multiplier)
+#*   "windowSize": 15          (optionnel, points pour moving average)
+#* }
+#*
+#* Sortie : tableau de points enrichis d'un indice de mouvement standardisé
+#* et d'un flag peak.
+#* @serializer json
+#* @post /datalogger/movement
+function(req, res) {
+  body <- tryCatch(
+    jsonlite::fromJSON(req$postBody, simplifyVector = FALSE),
+    error = function(e) NULL
+  )
+  if (is.null(body) || is.null(body$readings) || length(body$readings) < 30) {
+    res$status <- 400
+    return(list(error = "readings doit contenir au moins 30 points"))
+  }
+
+  tryCatch({
+    secs <- vapply(body$readings,
+                   function(r) as.numeric(r$secondsFromStart), numeric(1))
+    xs   <- vapply(body$readings,
+                   function(r) as.numeric(r$x), numeric(1))
+    ys   <- vapply(body$readings,
+                   function(r) as.numeric(r$y), numeric(1))
+    zs   <- vapply(body$readings,
+                   function(r) as.numeric(r$z), numeric(1))
+
+    if (any(is.na(c(secs, xs, ys, zs)))) {
+      res$status <- 400
+      return(list(error = "valeurs numériques invalides dans readings"))
+    }
+
+    days_quiet  <- if (!is.null(body$daysQuiet)) as.numeric(body$daysQuiet) else 2
+    skip_days   <- if (!is.null(body$skipDays)) as.numeric(body$skipDays) else 0.5
+    k_val       <- if (!is.null(body$k)) as.numeric(body$k) else 4
+    window_size <- if (!is.null(body$windowSize)) as.integer(body$windowSize) else 15L
+
+    df <- data.frame(Time = secs, x = xs, y = ys, z = zs)
+    out <- movement(
+      x           = df,
+      col.time    = "Time",
+      col.x       = "x",
+      col.y       = "y",
+      col.z       = "z",
+      DaysQuiet   = days_quiet,
+      SkipDays    = skip_days,
+      k           = k_val,
+      Windowsize  = window_size
+    )
+
+    # Extraction permissive des colonnes de sortie
+    get_col_def <- function(df, nm, default = NA_real_) {
+      if (nm %in% names(df)) return(as.numeric(df[[nm]]))
+      rep(default, nrow(df))
+    }
+
+    secs_out      <- get_col_def(out, "Time")
+    mvt_std       <- get_col_def(out, "mvt_2_MA_standardized",
+                                 default = get_col_def(out, "mvt_MA_standardized"))
+    peak          <- get_col_def(out, "peakmvt_2", default = get_col_def(out, "peakmvt"))
+
+    points <- lapply(seq_len(nrow(out)), function(i) {
+      is_peak <- !is.na(peak[i]) && peak[i] > 0
+      list(
+        secondsFromStart   = secs_out[i],
+        movementStandardized = mvt_std[i],
+        isPeak             = is_peak
+      )
+    })
+
+    list(
+      inputPoints = length(secs),
+      pointCount  = length(points),
+      daysQuiet   = days_quiet,
+      windowSize  = window_size,
+      points      = points
+    )
+  }, error = function(e) {
+    res$status <- 500
+    list(error = as.character(e$message))
+  })
+}

@@ -12,3 +12,6 @@ season:
   - simulate:
 sexRatio:
   - predict:
+  - getPivot:
+species:
+  - listTsd:

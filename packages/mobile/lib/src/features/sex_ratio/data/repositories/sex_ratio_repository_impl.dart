@@ -1,7 +1,9 @@
 import 'package:core/core.dart';
 import 'package:emergo_client/emergo_client.dart' as api;
 
+import '../../domain/entities/sex_ratio_pivot.dart';
 import '../../domain/entities/sex_ratio_prediction.dart';
+import '../../domain/entities/species_info.dart';
 import '../../domain/repositories/sex_ratio_repository.dart';
 
 class SexRatioRepositoryImpl implements SexRatioRepository {
@@ -30,6 +32,56 @@ class SexRatioRepositoryImpl implements SexRatioRepository {
           maleFrequencyLow: r.maleFrequencyLow,
           maleFrequencyHigh: r.maleFrequencyHigh,
         ),
+      );
+    } catch (e) {
+      return Result.failure(UnexpectedFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Result<SexRatioPivot>> getPivot({
+    required String species,
+    required String rmu,
+  }) async {
+    try {
+      final p = await _client.sexRatio.getPivot(species: species, rmu: rmu);
+      return Result.success(
+        SexRatioPivot(
+          species: p.species,
+          rmu: p.rmu,
+          pivotCelsius: p.pivotCelsius,
+          pivotLowCelsius: p.pivotLowCelsius,
+          pivotHighCelsius: p.pivotHighCelsius,
+          trtCelsius: p.trtCelsius,
+          trtLowCelsius: p.trtLowCelsius,
+          trtHighCelsius: p.trtHighCelsius,
+          slopeS: p.slopeS,
+        ),
+      );
+    } catch (e) {
+      return Result.failure(UnexpectedFailure(e.toString()));
+    }
+  }
+
+  @override
+  Future<Result<List<SpeciesWithRmus>>> listSpecies() async {
+    try {
+      final l = await _client.species.listTsd();
+      return Result.success(
+        l.species
+            .map(
+              (s) => SpeciesWithRmus(
+                species: s.species,
+                rmus: s.rmus
+                    .map((r) => RmuInfo(
+                          rmu: r.rmu,
+                          sampleRows: r.sampleRows,
+                          sampleSexed: r.sampleSexed,
+                        ))
+                    .toList(),
+              ),
+            )
+            .toList(),
       );
     } catch (e) {
       return Result.failure(UnexpectedFailure(e.toString()));

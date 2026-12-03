@@ -1,0 +1,5 @@
+class: RmuInfo
+fields:
+  rmu: String
+  sampleRows: int
+  sampleSexed: int

@@ -281,10 +281,42 @@ class RService {
       species: _firstString(body['species']),
       rmu: _firstString(body['rmu']),
       pivotCelsius: _firstDouble(body['pivot']),
+      pivotLowCelsius: _firstDouble(body['pivotLow']),
+      pivotHighCelsius: _firstDouble(body['pivotHigh']),
       trtCelsius: _firstDouble(body['trt']),
       trtLowCelsius: _firstDouble(body['trtLow']),
       trtHighCelsius: _firstDouble(body['trtHigh']),
+      slopeS: _firstDouble(body['slopeS']),
     );
+  }
+
+  Future<SpeciesListingResult> listSpecies() async {
+    final body = await _get('/species');
+    final arr = body['species'];
+    if (arr is! List) {
+      throw const RServiceException('Format inattendu côté R (species)');
+    }
+    final out = <SpeciesWithRmusResult>[];
+    for (final item in arr) {
+      final m = item as Map<String, dynamic>;
+      final rmusRaw = m['rmus'];
+      final rmus = <RmuInfoResult>[];
+      if (rmusRaw is List) {
+        for (final r in rmusRaw) {
+          final rm = r as Map<String, dynamic>;
+          rmus.add(RmuInfoResult(
+            rmu: _firstString(rm['rmu']),
+            sampleRows: _firstInt(rm['sampleRows']),
+            sampleSexed: _firstInt(rm['sampleSexed']),
+          ));
+        }
+      }
+      out.add(SpeciesWithRmusResult(
+        species: _firstString(m['species']),
+        rmus: rmus,
+      ));
+    }
+    return SpeciesListingResult(species: out);
   }
 
   Future<SeasonSimulationResult> simulateSeason({
@@ -494,17 +526,51 @@ class PivotResult {
     required this.species,
     required this.rmu,
     required this.pivotCelsius,
+    required this.pivotLowCelsius,
+    required this.pivotHighCelsius,
     required this.trtCelsius,
     required this.trtLowCelsius,
     required this.trtHighCelsius,
+    required this.slopeS,
   });
 
   final String species;
   final String rmu;
   final double pivotCelsius;
+  final double pivotLowCelsius;
+  final double pivotHighCelsius;
   final double trtCelsius;
   final double trtLowCelsius;
   final double trtHighCelsius;
+  final double slopeS;
+}
+
+class RmuInfoResult {
+  const RmuInfoResult({
+    required this.rmu,
+    required this.sampleRows,
+    required this.sampleSexed,
+  });
+
+  final String rmu;
+  final int sampleRows;
+  final int sampleSexed;
+}
+
+class SpeciesWithRmusResult {
+  const SpeciesWithRmusResult({
+    required this.species,
+    required this.rmus,
+  });
+
+  final String species;
+  final List<RmuInfoResult> rmus;
+}
+
+class SpeciesListingResult {
+  const SpeciesListingResult({required this.species});
+
+  final List<SpeciesWithRmusResult> species;
 }
 
 class SeasonPointResult {

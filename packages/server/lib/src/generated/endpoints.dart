@@ -24,6 +24,7 @@ import '../endpoints/hatching_success_endpoint.dart' as _iw1t6ez7;
 import '../endpoints/nests_endpoint.dart' as _idi938pn;
 import '../endpoints/season_endpoint.dart' as _i0aubc3j;
 import '../endpoints/sex_ratio_endpoint.dart' as _iii1pvs6;
+import '../endpoints/species_endpoint.dart' as _imd7nq0i;
 
 class Endpoints extends _is.EndpointDispatch {
   @override
@@ -68,6 +69,12 @@ class Endpoints extends _is.EndpointDispatch {
         ..initialize(
           server,
           'sexRatio',
+          null,
+        ),
+      'species': _imd7nq0i.SpeciesEndpoint()
+        ..initialize(
+          server,
+          'species',
           null,
         ),
     };
@@ -355,6 +362,46 @@ class Endpoints extends _is.EndpointDispatch {
             species: params['species'],
             rmu: params['rmu'],
           ),
+        ),
+        'getPivot': _is.MethodConnector(
+          name: 'getPivot',
+          params: {
+            'species': _is.ParameterDescription(
+              name: 'species',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+            'rmu': _is.ParameterDescription(
+              name: 'rmu',
+              type: _is.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call: (
+            _is.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['sexRatio'] as _iii1pvs6.SexRatioEndpoint).getPivot(
+            session,
+            species: params['species'],
+            rmu: params['rmu'],
+          ),
+        ),
+      },
+    );
+    connectors['species'] = _is.EndpointConnector(
+      name: 'species',
+      endpoint: endpoints['species']!,
+      methodConnectors: {
+        'listTsd': _is.MethodConnector(
+          name: 'listTsd',
+          params: {},
+          call: (
+            _is.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['species'] as _imd7nq0i.SpeciesEndpoint)
+                  .listTsd(session),
         )
       },
     );

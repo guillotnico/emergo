@@ -1,0 +1,4 @@
+class: SpeciesWithRmus
+fields:
+  species: String
+  rmus: List<RmuInfo>

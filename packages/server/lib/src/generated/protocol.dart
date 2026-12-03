@@ -32,10 +32,14 @@ import 'nest.dart' as _i6fhmjbs;
 import 'nest_analysis.dart' as _ifrlvz7g;
 import 'nest_reading.dart' as _iowmpkqx;
 import 'raw_logger_reading.dart' as _ivjz2gz7;
+import 'rmu_info.dart' as _i325s35g;
 import 'season_point.dart' as _iezg90em;
 import 'season_reading.dart' as _i96buima;
 import 'season_simulation.dart' as _i7f6j451;
+import 'sex_ratio_pivot.dart' as _ihriwh1u;
 import 'sex_ratio_prediction.dart' as _ioqlzjrp;
+import 'species_listing.dart' as _ijlm4mi3;
+import 'species_with_rmus.dart' as _iarca5an;
 export 'accelerometer_reading.dart';
 export 'calibrated_reading.dart';
 export 'calibration_pair.dart';
@@ -48,10 +52,14 @@ export 'nest.dart';
 export 'nest_analysis.dart';
 export 'nest_reading.dart';
 export 'raw_logger_reading.dart';
+export 'rmu_info.dart';
 export 'season_point.dart';
 export 'season_reading.dart';
 export 'season_simulation.dart';
+export 'sex_ratio_pivot.dart';
 export 'sex_ratio_prediction.dart';
+export 'species_listing.dart';
+export 'species_with_rmus.dart';
 
 class Protocol extends _is.DatabaseSerializationManager
     implements _is.DatabaseProtocolDeserializationProvider {
@@ -78,10 +86,14 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ifrlvz7g.NestAnalysis>,
           _is.getType<_iowmpkqx.NestReading>,
           _is.getType<_ivjz2gz7.RawLoggerReading>,
+          _is.getType<_i325s35g.RmuInfo>,
           _is.getType<_iezg90em.SeasonPoint>,
           _is.getType<_i96buima.SeasonReading>,
           _is.getType<_i7f6j451.SeasonSimulation>,
+          _is.getType<_ihriwh1u.SexRatioPivot>,
           _is.getType<_ioqlzjrp.SexRatioPrediction>,
+          _is.getType<_ijlm4mi3.SpeciesListing>,
+          _is.getType<_iarca5an.SpeciesWithRmus>,
           _is.getType<_izl91ibh.AccelerometerReading?>,
           _is.getType<_iv6bbkh4.CalibratedReading?>,
           _is.getType<_ik7yzxgh.CalibrationPair?>,
@@ -94,13 +106,19 @@ class Protocol extends _is.DatabaseSerializationManager
           _is.getType<_ifrlvz7g.NestAnalysis?>,
           _is.getType<_iowmpkqx.NestReading?>,
           _is.getType<_ivjz2gz7.RawLoggerReading?>,
+          _is.getType<_i325s35g.RmuInfo?>,
           _is.getType<_iezg90em.SeasonPoint?>,
           _is.getType<_i96buima.SeasonReading?>,
           _is.getType<_i7f6j451.SeasonSimulation?>,
+          _is.getType<_ihriwh1u.SexRatioPivot?>,
           _is.getType<_ioqlzjrp.SexRatioPrediction?>,
+          _is.getType<_ijlm4mi3.SpeciesListing?>,
+          _is.getType<_iarca5an.SpeciesWithRmus?>,
           _is.getType<List<_iv6bbkh4.CalibratedReading>>,
           _is.getType<List<_iwd774ul.MovementPoint>>,
           _is.getType<List<_iezg90em.SeasonPoint>>,
+          _is.getType<List<_iarca5an.SpeciesWithRmus>>,
+          _is.getType<List<_i325s35g.RmuInfo>>,
           _is.getType<List<_ippcztzw.CalibrationPair>>,
           _is.getType<List<_ixops5qb.RawLoggerReading>>,
           _is.getType<List<_ivxh7x7s.AccelerometerReading>>,
@@ -121,10 +139,14 @@ class Protocol extends _is.DatabaseSerializationManager
           'NestAnalysis',
           'NestReading',
           'RawLoggerReading',
+          'RmuInfo',
           'SeasonPoint',
           'SeasonReading',
           'SeasonSimulation',
+          'SexRatioPivot',
           'SexRatioPrediction',
+          'SpeciesListing',
+          'SpeciesWithRmus',
         ],
       );
 
@@ -252,6 +274,9 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _ivjz2gz7.RawLoggerReading) {
       return _ivjz2gz7.RawLoggerReading.fromJson(data) as T;
     }
+    if (t == _i325s35g.RmuInfo) {
+      return _i325s35g.RmuInfo.fromJson(data) as T;
+    }
     if (t == _iezg90em.SeasonPoint) {
       return _iezg90em.SeasonPoint.fromJson(data) as T;
     }
@@ -261,8 +286,17 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _i7f6j451.SeasonSimulation) {
       return _i7f6j451.SeasonSimulation.fromJson(data) as T;
     }
+    if (t == _ihriwh1u.SexRatioPivot) {
+      return _ihriwh1u.SexRatioPivot.fromJson(data) as T;
+    }
     if (t == _ioqlzjrp.SexRatioPrediction) {
       return _ioqlzjrp.SexRatioPrediction.fromJson(data) as T;
+    }
+    if (t == _ijlm4mi3.SpeciesListing) {
+      return _ijlm4mi3.SpeciesListing.fromJson(data) as T;
+    }
+    if (t == _iarca5an.SpeciesWithRmus) {
+      return _iarca5an.SpeciesWithRmus.fromJson(data) as T;
     }
     if (t == _is.getType<_izl91ibh.AccelerometerReading?>()) {
       return (data != null
@@ -313,6 +347,9 @@ class Protocol extends _is.DatabaseSerializationManager
       return (data != null ? _ivjz2gz7.RawLoggerReading.fromJson(data) : null)
           as T;
     }
+    if (t == _is.getType<_i325s35g.RmuInfo?>()) {
+      return (data != null ? _i325s35g.RmuInfo.fromJson(data) : null) as T;
+    }
     if (t == _is.getType<_iezg90em.SeasonPoint?>()) {
       return (data != null ? _iezg90em.SeasonPoint.fromJson(data) : null) as T;
     }
@@ -324,8 +361,20 @@ class Protocol extends _is.DatabaseSerializationManager
       return (data != null ? _i7f6j451.SeasonSimulation.fromJson(data) : null)
           as T;
     }
+    if (t == _is.getType<_ihriwh1u.SexRatioPivot?>()) {
+      return (data != null ? _ihriwh1u.SexRatioPivot.fromJson(data) : null)
+          as T;
+    }
     if (t == _is.getType<_ioqlzjrp.SexRatioPrediction?>()) {
       return (data != null ? _ioqlzjrp.SexRatioPrediction.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ijlm4mi3.SpeciesListing?>()) {
+      return (data != null ? _ijlm4mi3.SpeciesListing.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iarca5an.SpeciesWithRmus?>()) {
+      return (data != null ? _iarca5an.SpeciesWithRmus.fromJson(data) : null)
           as T;
     }
     if (t == List<_iv6bbkh4.CalibratedReading>) {
@@ -341,6 +390,16 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == List<_iezg90em.SeasonPoint>) {
       return (data as List)
           .map((e) => deserialize<_iezg90em.SeasonPoint>(e))
+          .toList() as T;
+    }
+    if (t == List<_iarca5an.SpeciesWithRmus>) {
+      return (data as List)
+          .map((e) => deserialize<_iarca5an.SpeciesWithRmus>(e))
+          .toList() as T;
+    }
+    if (t == List<_i325s35g.RmuInfo>) {
+      return (data as List)
+          .map((e) => deserialize<_i325s35g.RmuInfo>(e))
           .toList() as T;
     }
     if (t == List<_ippcztzw.CalibrationPair>) {
@@ -395,10 +454,14 @@ class Protocol extends _is.DatabaseSerializationManager
       _ifrlvz7g.NestAnalysis => 'NestAnalysis',
       _iowmpkqx.NestReading => 'NestReading',
       _ivjz2gz7.RawLoggerReading => 'RawLoggerReading',
+      _i325s35g.RmuInfo => 'RmuInfo',
       _iezg90em.SeasonPoint => 'SeasonPoint',
       _i96buima.SeasonReading => 'SeasonReading',
       _i7f6j451.SeasonSimulation => 'SeasonSimulation',
+      _ihriwh1u.SexRatioPivot => 'SexRatioPivot',
       _ioqlzjrp.SexRatioPrediction => 'SexRatioPrediction',
+      _ijlm4mi3.SpeciesListing => 'SpeciesListing',
+      _iarca5an.SpeciesWithRmus => 'SpeciesWithRmus',
       _ => null
     };
   }
@@ -437,14 +500,22 @@ class Protocol extends _is.DatabaseSerializationManager
         return 'NestReading';
       case _ivjz2gz7.RawLoggerReading():
         return 'RawLoggerReading';
+      case _i325s35g.RmuInfo():
+        return 'RmuInfo';
       case _iezg90em.SeasonPoint():
         return 'SeasonPoint';
       case _i96buima.SeasonReading():
         return 'SeasonReading';
       case _i7f6j451.SeasonSimulation():
         return 'SeasonSimulation';
+      case _ihriwh1u.SexRatioPivot():
+        return 'SexRatioPivot';
       case _ioqlzjrp.SexRatioPrediction():
         return 'SexRatioPrediction';
+      case _ijlm4mi3.SpeciesListing():
+        return 'SpeciesListing';
+      case _iarca5an.SpeciesWithRmus():
+        return 'SpeciesWithRmus';
     }
     className = _isp.Protocol().getClassNameForObject(data);
     if (className != null) {
@@ -495,6 +566,9 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName == 'RawLoggerReading') {
       return deserialize<_ivjz2gz7.RawLoggerReading>(data['data']);
     }
+    if (dataClassName == 'RmuInfo') {
+      return deserialize<_i325s35g.RmuInfo>(data['data']);
+    }
     if (dataClassName == 'SeasonPoint') {
       return deserialize<_iezg90em.SeasonPoint>(data['data']);
     }
@@ -504,8 +578,17 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName == 'SeasonSimulation') {
       return deserialize<_i7f6j451.SeasonSimulation>(data['data']);
     }
+    if (dataClassName == 'SexRatioPivot') {
+      return deserialize<_ihriwh1u.SexRatioPivot>(data['data']);
+    }
     if (dataClassName == 'SexRatioPrediction') {
       return deserialize<_ioqlzjrp.SexRatioPrediction>(data['data']);
+    }
+    if (dataClassName == 'SpeciesListing') {
+      return deserialize<_ijlm4mi3.SpeciesListing>(data['data']);
+    }
+    if (dataClassName == 'SpeciesWithRmus') {
+      return deserialize<_iarca5an.SpeciesWithRmus>(data['data']);
     }
     if (dataClassName.startsWith('serverpod.')) {
       return _isp.Protocol().deserializeByClassName({

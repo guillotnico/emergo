@@ -40,4 +40,31 @@ class SexRatioEndpoint extends Endpoint {
       r.close();
     }
   }
+
+  Future<SexRatioPivot> getPivot(
+    Session session, {
+    String? species,
+    String? rmu,
+  }) async {
+    final r = RService();
+    try {
+      final result = await r.getPivot(
+        species: species ?? _defaultSpecies,
+        rmu: rmu ?? _defaultRmu,
+      );
+      return SexRatioPivot(
+        species: result.species,
+        rmu: result.rmu,
+        pivotCelsius: result.pivotCelsius,
+        pivotLowCelsius: result.pivotLowCelsius,
+        pivotHighCelsius: result.pivotHighCelsius,
+        trtCelsius: result.trtCelsius,
+        trtLowCelsius: result.trtLowCelsius,
+        trtHighCelsius: result.trtHighCelsius,
+        slopeS: result.slopeS,
+      );
+    } finally {
+      r.close();
+    }
+  }
 }

@@ -28,8 +28,10 @@ import 'package:emergo_client/src/protocol/raw_logger_reading.dart'
     as _injp5ib0;
 import 'package:emergo_client/src/protocol/season_reading.dart' as _i5d59xef;
 import 'package:emergo_client/src/protocol/season_simulation.dart' as _iwo2qa11;
+import 'package:emergo_client/src/protocol/sex_ratio_pivot.dart' as _ioy5e5a5;
 import 'package:emergo_client/src/protocol/sex_ratio_prediction.dart'
     as _ixrt2xft;
+import 'package:emergo_client/src/protocol/species_listing.dart' as _inn21jx7;
 import 'package:http/http.dart' as _i85jenna;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 
@@ -174,6 +176,26 @@ class EndpointSexRatio extends _isc.EndpointRef {
     'predict',
     {'temperatureCelsius': temperatureCelsius, 'species': species, 'rmu': rmu},
   );
+
+  _ida.Future<_ioy5e5a5.SexRatioPivot> getPivot({
+    String? species,
+    String? rmu,
+  }) => caller.callServerEndpoint<_ioy5e5a5.SexRatioPivot>(
+    'sexRatio',
+    'getPivot',
+    {'species': species, 'rmu': rmu},
+  );
+}
+
+/// {@category Endpoint}
+class EndpointSpecies extends _isc.EndpointRef {
+  EndpointSpecies(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'species';
+
+  _ida.Future<_inn21jx7.SpeciesListing> listTsd() => caller
+      .callServerEndpoint<_inn21jx7.SpeciesListing>('species', 'listTsd', {});
 }
 
 class Client extends _isc.ServerpodClientShared {
@@ -204,6 +226,7 @@ class Client extends _isc.ServerpodClientShared {
     nests = EndpointNests(this);
     season = EndpointSeason(this);
     sexRatio = EndpointSexRatio(this);
+    species = EndpointSpecies(this);
   }
 
   late final EndpointDatalogger datalogger;
@@ -218,6 +241,8 @@ class Client extends _isc.ServerpodClientShared {
 
   late final EndpointSexRatio sexRatio;
 
+  late final EndpointSpecies species;
+
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
     'datalogger': datalogger,
@@ -226,6 +251,7 @@ class Client extends _isc.ServerpodClientShared {
     'nests': nests,
     'season': season,
     'sexRatio': sexRatio,
+    'species': species,
   };
 
   @override

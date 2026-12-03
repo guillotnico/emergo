@@ -1,0 +1,11 @@
+class: SexRatioPivot
+fields:
+  species: String
+  rmu: String
+  pivotCelsius: double
+  pivotLowCelsius: double
+  pivotHighCelsius: double
+  trtCelsius: double
+  trtLowCelsius: double
+  trtHighCelsius: double
+  slopeS: double

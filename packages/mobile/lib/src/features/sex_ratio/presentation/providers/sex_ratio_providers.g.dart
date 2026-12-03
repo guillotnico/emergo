@@ -98,6 +98,129 @@ final class SexRatioRepositoryProvider
 String _$sexRatioRepositoryHash() =>
     r'983784c99978193a72f3fad973dcddbe2048cc2d';
 
+@ProviderFor(speciesTsd)
+final speciesTsdProvider = SpeciesTsdProvider._();
+
+final class SpeciesTsdProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<SpeciesWithRmus>>,
+          List<SpeciesWithRmus>,
+          FutureOr<List<SpeciesWithRmus>>
+        >
+    with
+        $FutureModifier<List<SpeciesWithRmus>>,
+        $FutureProvider<List<SpeciesWithRmus>> {
+  SpeciesTsdProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'speciesTsdProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$speciesTsdHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<SpeciesWithRmus>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<SpeciesWithRmus>> create(Ref ref) {
+    return speciesTsd(ref);
+  }
+}
+
+String _$speciesTsdHash() => r'03713bc172844d0e03969e763b96a6b70ea4c125';
+
+@ProviderFor(sexRatioPivot)
+final sexRatioPivotProvider = SexRatioPivotFamily._();
+
+final class SexRatioPivotProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<SexRatioPivot>,
+          SexRatioPivot,
+          FutureOr<SexRatioPivot>
+        >
+    with $FutureModifier<SexRatioPivot>, $FutureProvider<SexRatioPivot> {
+  SexRatioPivotProvider._({
+    required SexRatioPivotFamily super.from,
+    required ({String species, String rmu}) super.argument,
+  }) : super(
+         retry: null,
+         name: r'sexRatioPivotProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$sexRatioPivotHash();
+
+  @override
+  String toString() {
+    return r'sexRatioPivotProvider'
+        ''
+        '$argument';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<SexRatioPivot> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<SexRatioPivot> create(Ref ref) {
+    final argument = this.argument as ({String species, String rmu});
+    return sexRatioPivot(ref, species: argument.species, rmu: argument.rmu);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is SexRatioPivotProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$sexRatioPivotHash() => r'fc8b6e9db51e09db9d2d2e2924ddbc2d986303f4';
+
+final class SexRatioPivotFamily extends $Family
+    with
+        $FunctionalFamilyOverride<
+          FutureOr<SexRatioPivot>,
+          ({String species, String rmu})
+        > {
+  SexRatioPivotFamily._()
+    : super(
+        retry: null,
+        name: r'sexRatioPivotProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  SexRatioPivotProvider call({required String species, required String rmu}) =>
+      SexRatioPivotProvider._(
+        argument: (species: species, rmu: rmu),
+        from: this,
+      );
+
+  @override
+  String toString() => r'sexRatioPivotProvider';
+}
+
 @ProviderFor(SexRatioController)
 final sexRatioControllerProvider = SexRatioControllerProvider._();
 

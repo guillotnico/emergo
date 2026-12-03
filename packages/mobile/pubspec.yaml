@@ -1,7 +1,7 @@
 name: emergo
 description: App mobile Emergo, prédiction d'incubation de nids de tortues.
 publish_to: none
-version: 0.7.0+7
+version: 0.7.1+8
 resolution: workspace
 
 environment:

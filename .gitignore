@@ -83,3 +83,6 @@ app.*.map.json
 # Project exclude paths
 /packages/mobile/ios/Flutter/
 /packages/mobile/macos/Flutter/
+# Dart/Flutter DevTools (per-dev settings)
+devtools_options.yaml
+**/devtools_options.yaml

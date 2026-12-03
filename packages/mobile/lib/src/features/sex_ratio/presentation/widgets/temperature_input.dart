@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:ui_kit/ui_kit.dart';
@@ -8,7 +10,7 @@ class TemperatureInput extends StatelessWidget {
     required this.onChanged,
     this.min = 20,
     this.max = 40,
-    this.step = 0.1,
+    this.step = 0.01,
     this.presets = const [26, 28, 29, 30, 31],
     this.label = 'Température constante',
     this.enabled = true,
@@ -24,6 +26,11 @@ class TemperatureInput extends StatelessWidget {
   final String label;
   final bool enabled;
 
+  int get _decimals {
+    if (step >= 1) return 0;
+    return math.max(0, (-math.log(step) / math.ln10).ceil());
+  }
+
   double _clamp(double v) => v.clamp(min, max).toDouble();
 
   double _round(double v) {
@@ -33,7 +40,7 @@ class TemperatureInput extends StatelessWidget {
 
   void _setValue(double v) {
     final next = _round(_clamp(v));
-    if (next != value) {
+    if ((next - value).abs() > step / 2) {
       HapticFeedback.selectionClick();
       onChanged(next);
     }
@@ -48,6 +55,7 @@ class TemperatureInput extends StatelessWidget {
         initialValue: value,
         min: min,
         max: max,
+        decimals: _decimals,
       ),
     );
     if (result != null) _setValue(result);
@@ -59,6 +67,7 @@ class TemperatureInput extends StatelessWidget {
     final colors = theme.colorScheme;
     final canDecrement = enabled && value > min;
     final canIncrement = enabled && value < max;
+    final decimals = _decimals;
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -97,12 +106,14 @@ class TemperatureInput extends StatelessWidget {
                 onPressed: canDecrement ? () => _setValue(value - step) : null,
                 onLongPressTick:
                     canDecrement ? () => _setValue(value - step) : null,
-                semanticLabel: 'Diminuer de ${step.toStringAsFixed(1)} degré',
+                semanticLabel:
+                    'Diminuer de ${step.toStringAsFixed(decimals)} degré',
               ),
               Expanded(
                 child: Semantics(
                   label: 'Température',
-                  value: '${value.toStringAsFixed(1)} degrés Celsius',
+                  value:
+                      '${value.toStringAsFixed(decimals)} degrés Celsius',
                   button: true,
                   child: InkWell(
                     borderRadius: BorderRadius.circular(12),
@@ -117,9 +128,9 @@ class TemperatureInput extends StatelessWidget {
                         textBaseline: TextBaseline.alphabetic,
                         children: [
                           Text(
-                            value.toStringAsFixed(1),
+                            value.toStringAsFixed(decimals),
                             style: theme.textTheme.displayLarge?.copyWith(
-                              fontSize: 56,
+                              fontSize: 48,
                               fontWeight: FontWeight.w700,
                               fontFeatures: const [
                                 FontFeature.tabularFigures(),
@@ -145,7 +156,8 @@ class TemperatureInput extends StatelessWidget {
                 onPressed: canIncrement ? () => _setValue(value + step) : null,
                 onLongPressTick:
                     canIncrement ? () => _setValue(value + step) : null,
-                semanticLabel: 'Augmenter de ${step.toStringAsFixed(1)} degré',
+                semanticLabel:
+                    'Augmenter de ${step.toStringAsFixed(decimals)} degré',
               ),
             ],
           ),
@@ -160,8 +172,7 @@ class TemperatureInput extends StatelessWidget {
               value: value.clamp(min, max).toDouble(),
               min: min,
               max: max,
-              divisions: ((max - min) / step).round(),
-              label: '${value.toStringAsFixed(1)} °C',
+              label: '${value.toStringAsFixed(decimals)} °C',
               onChanged: enabled ? _setValue : null,
             ),
           ),
@@ -194,7 +205,7 @@ class TemperatureInput extends StatelessWidget {
               for (final preset in presets)
                 ChoiceChip(
                   label: Text('${preset.toStringAsFixed(0)} °C'),
-                  selected: (value - preset).abs() < step / 2,
+                  selected: (value - preset).abs() < 0.05,
                   onSelected:
                       enabled ? (_) => _setValue(preset.toDouble()) : null,
                 ),
@@ -262,7 +273,7 @@ class _LongPressRepeater extends StatefulWidget {
 
 class _LongPressRepeaterState extends State<_LongPressRepeater> {
   static const _initialDelay = Duration(milliseconds: 350);
-  static const _tickInterval = Duration(milliseconds: 70);
+  static const _tickInterval = Duration(milliseconds: 40);
 
   bool _holding = false;
 
@@ -300,11 +311,13 @@ class _ManualEntrySheet extends StatefulWidget {
     required this.initialValue,
     required this.min,
     required this.max,
+    required this.decimals,
   });
 
   final double initialValue;
   final double min;
   final double max;
+  final int decimals;
 
   @override
   State<_ManualEntrySheet> createState() => _ManualEntrySheetState();
@@ -312,7 +325,7 @@ class _ManualEntrySheet extends StatefulWidget {
 
 class _ManualEntrySheetState extends State<_ManualEntrySheet> {
   late final TextEditingController _controller = TextEditingController(
-    text: widget.initialValue.toStringAsFixed(1),
+    text: widget.initialValue.toStringAsFixed(widget.decimals),
   );
   String? _error;
 
@@ -326,7 +339,7 @@ class _ManualEntrySheetState extends State<_ManualEntrySheet> {
     final raw = _controller.text.trim().replaceAll(',', '.');
     final parsed = double.tryParse(raw);
     if (parsed == null) {
-      setState(() => _error = 'Entre un nombre valide, ex. 29,5');
+      setState(() => _error = 'Entre un nombre valide, ex. 29,84');
       return;
     }
     if (parsed < widget.min || parsed > widget.max) {
@@ -374,6 +387,7 @@ class _ManualEntrySheetState extends State<_ManualEntrySheet> {
             textAlign: TextAlign.center,
             decoration: InputDecoration(
               suffixText: '°C',
+              helperText: 'Deux décimales acceptées (ex. 29,84)',
               errorText: _error,
               border: const OutlineInputBorder(),
             ),

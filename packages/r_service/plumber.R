@@ -416,12 +416,54 @@ function(species = "Eretmochelys imbricata",
       pivotHigh = unname(q["97.5%", "PT"]),
       trt = unname(q["50%", "TRT"]),
       trtLow = unname(q["50%", "lower.limit.TRT"]),
-      trtHigh = unname(q["50%", "higher.limit.TRT"])
+      trtHigh = unname(q["50%", "higher.limit.TRT"]),
+      slopeS = unname(as.numeric(model$par["S"]))
     )
   }, error = function(e) {
     res$status <- 500
     list(error = as.character(e$message))
   })
+}
+
+#* Liste les paires (espèce, RMU 2023) disponibles pour la TSD dans DatabaseTSD
+#* @serializer json
+#* @get /species
+function() {
+  data(DatabaseTSD, envir = environment())
+  sub <- subset(
+    DatabaseTSD,
+    !is.na(Sexed) & Sexed != 0 & !is.na(Species) & !is.na(RMU.2023)
+  )
+  if (nrow(sub) == 0) {
+    return(list(species = list()))
+  }
+
+  agg <- stats::aggregate(
+    Sexed ~ Species + RMU.2023,
+    data = sub,
+    FUN  = function(v) c(n = length(v), total = sum(v))
+  )
+  # agg$Sexed est une matrice 2 colonnes (n, total)
+  n_rows   <- as.integer(agg$Sexed[, "n"])
+  n_sexed  <- as.integer(agg$Sexed[, "total"])
+  species  <- as.character(agg$Species)
+  rmus     <- as.character(agg$RMU.2023)
+
+  by_species <- split(seq_along(species), species)
+  out <- lapply(names(by_species), function(sp) {
+    idx <- by_species[[sp]]
+    rmu_rows <- lapply(idx, function(i) {
+      list(rmu = rmus[i], sampleRows = n_rows[i], sampleSexed = n_sexed[i])
+    })
+    # Tri décroissant par sampleSexed
+    rmu_rows <- rmu_rows[order(sapply(rmu_rows, function(r) r$sampleSexed),
+                                decreasing = TRUE)]
+    list(species = sp, rmus = rmu_rows)
+  })
+  # Tri alphabétique par espèce
+  out <- out[order(sapply(out, function(x) x$species))]
+
+  list(species = out)
 }
 
 # ---- Outils datalogger -----------------------------------------------------

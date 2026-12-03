@@ -1,7 +1,7 @@
 name: emergo_server
 description: API Serverpod Emergo.
 publish_to: none
-version: 0.6.0
+version: 0.7.0
 
 environment:
   sdk: ^3.5.0

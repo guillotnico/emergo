@@ -8,7 +8,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'src/app.dart';
 import 'src/features/sex_ratio/presentation/providers/sex_ratio_providers.dart';
 
-const String _apiBaseUrl = 'http://localhost:8080/';
+const String _apiBaseUrl = String.fromEnvironment(
+  'API_BASE_URL',
+  defaultValue: 'http://localhost:8080/',
+);
 
 void main() {
   runZonedGuarded(

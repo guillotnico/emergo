@@ -10,9 +10,15 @@
 // ignore_for_file: invalid_use_of_internal_member
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:emergo_server/src/generated/accelerometer_reading.dart'
+    as _ivxh7x7s;
+import 'package:emergo_server/src/generated/calibration_pair.dart' as _ippcztzw;
 import 'package:emergo_server/src/generated/nest_reading.dart' as _ia26uoaj;
+import 'package:emergo_server/src/generated/raw_logger_reading.dart'
+    as _ixops5qb;
 import 'package:emergo_server/src/generated/season_reading.dart' as _ifchqvuo;
 import 'package:serverpod/serverpod.dart' as _is;
+import '../endpoints/datalogger_endpoint.dart' as _it7lysqx;
 import '../endpoints/greeting_endpoint.dart' as _imlzn9oq;
 import '../endpoints/hatching_success_endpoint.dart' as _iw1t6ez7;
 import '../endpoints/nests_endpoint.dart' as _idi938pn;
@@ -28,6 +34,12 @@ class Endpoints extends _is.EndpointDispatch {
   @override
   void initializeOwnEndpoints(_is.Server server) {
     var endpoints = <String, _is.Endpoint>{
+      'datalogger': _it7lysqx.DataloggerEndpoint()
+        ..initialize(
+          server,
+          'datalogger',
+          null,
+        ),
       'greeting': _imlzn9oq.GreetingEndpoint()
         ..initialize(
           server,
@@ -59,6 +71,117 @@ class Endpoints extends _is.EndpointDispatch {
           null,
         ),
     };
+    connectors['datalogger'] = _is.EndpointConnector(
+      name: 'datalogger',
+      endpoint: endpoints['datalogger']!,
+      methodConnectors: {
+        'uncertainty': _is.MethodConnector(
+          name: 'uncertainty',
+          params: {
+            'maxTimeMinutes': _is.ParameterDescription(
+              name: 'maxTimeMinutes',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+            'sampleRateMinutes': _is.ParameterDescription(
+              name: 'sampleRateMinutes',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+            'accuracyCelsius': _is.ParameterDescription(
+              name: 'accuracyCelsius',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+            'resolutionCelsius': _is.ParameterDescription(
+              name: 'resolutionCelsius',
+              type: _is.getType<double>(),
+              nullable: false,
+            ),
+          },
+          call: (
+            _is.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['datalogger'] as _it7lysqx.DataloggerEndpoint)
+                  .uncertainty(
+            session,
+            maxTimeMinutes: params['maxTimeMinutes'],
+            sampleRateMinutes: params['sampleRateMinutes'],
+            accuracyCelsius: params['accuracyCelsius'],
+            resolutionCelsius: params['resolutionCelsius'],
+          ),
+        ),
+        'calibrate': _is.MethodConnector(
+          name: 'calibrate',
+          params: {
+            'pairs': _is.ParameterDescription(
+              name: 'pairs',
+              type: _is.getType<List<_ippcztzw.CalibrationPair>>(),
+              nullable: false,
+            ),
+            'series': _is.ParameterDescription(
+              name: 'series',
+              type: _is.getType<List<_ixops5qb.RawLoggerReading>>(),
+              nullable: false,
+            ),
+          },
+          call: (
+            _is.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['datalogger'] as _it7lysqx.DataloggerEndpoint)
+                  .calibrate(
+            session,
+            pairs: params['pairs'],
+            series: params['series'],
+          ),
+        ),
+        'movement': _is.MethodConnector(
+          name: 'movement',
+          params: {
+            'readings': _is.ParameterDescription(
+              name: 'readings',
+              type: _is.getType<List<_ivxh7x7s.AccelerometerReading>>(),
+              nullable: false,
+            ),
+            'daysQuiet': _is.ParameterDescription(
+              name: 'daysQuiet',
+              type: _is.getType<double?>(),
+              nullable: true,
+            ),
+            'skipDays': _is.ParameterDescription(
+              name: 'skipDays',
+              type: _is.getType<double?>(),
+              nullable: true,
+            ),
+            'k': _is.ParameterDescription(
+              name: 'k',
+              type: _is.getType<double?>(),
+              nullable: true,
+            ),
+            'windowSize': _is.ParameterDescription(
+              name: 'windowSize',
+              type: _is.getType<int?>(),
+              nullable: true,
+            ),
+          },
+          call: (
+            _is.Session session,
+            Map<String, dynamic> params,
+          ) async =>
+              (endpoints['datalogger'] as _it7lysqx.DataloggerEndpoint)
+                  .movement(
+            session,
+            readings: params['readings'],
+            daysQuiet: params['daysQuiet'],
+            skipDays: params['skipDays'],
+            k: params['k'],
+            windowSize: params['windowSize'],
+          ),
+        ),
+      },
+    );
     connectors['greeting'] = _is.EndpointConnector(
       name: 'greeting',
       endpoint: endpoints['greeting']!,

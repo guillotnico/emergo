@@ -1,0 +1,4 @@
+class: RawLoggerReading
+fields:
+  minutesFromStart: int
+  readCelsius: double

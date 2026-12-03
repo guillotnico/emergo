@@ -51,6 +51,12 @@ class HomePage extends ConsumerWidget {
               label: const Text('Prédire le succès d\'éclosion'),
             ),
             const SizedBox(height: AppSpacing.md),
+            OutlinedButton.icon(
+              onPressed: () => context.push(AppRoutes.dataloggerTools),
+              icon: const Icon(Icons.settings_input_antenna_outlined),
+              label: const Text('Outils capteur'),
+            ),
+            const SizedBox(height: AppSpacing.md),
             TextButton.icon(
               onPressed: () => context.push(AppRoutes.nests),
               icon: const Icon(Icons.list_alt_outlined, size: 20),

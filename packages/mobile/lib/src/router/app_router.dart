@@ -2,6 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../features/datalogger/presentation/pages/calibration_page.dart';
+import '../features/datalogger/presentation/pages/datalogger_tools_page.dart';
+import '../features/datalogger/presentation/pages/movement_page.dart';
+import '../features/datalogger/presentation/pages/uncertainty_page.dart';
 import '../features/hatching_success/presentation/pages/hatching_success_page.dart';
 import '../features/home/presentation/pages/home_page.dart';
 import '../features/nest_analysis/presentation/pages/nest_analysis_page.dart';
@@ -54,6 +58,22 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: AppRoutes.hatchingSuccess,
         builder: (context, state) => const HatchingSuccessPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.dataloggerTools,
+        builder: (context, state) => const DataloggerToolsPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.dataloggerUncertainty,
+        builder: (context, state) => const UncertaintyPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.dataloggerCalibration,
+        builder: (context, state) => const CalibrationPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.dataloggerMovement,
+        builder: (context, state) => const MovementPage(),
       ),
     ],
   );

@@ -1,0 +1,5 @@
+class: MovementPoint
+fields:
+  secondsFromStart: double
+  movementStandardized: double?
+  isPeak: bool

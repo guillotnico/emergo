@@ -1,0 +1,6 @@
+class: AccelerometerReading
+fields:
+  secondsFromStart: double
+  x: double
+  y: double
+  z: double

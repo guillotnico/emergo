@@ -131,6 +131,127 @@ class RService {
     );
   }
 
+  Future<DataloggerUncertaintyResult> uncertaintyDatalogger({
+    required double maxTimeMinutes,
+    required double sampleRateMinutes,
+    required double accuracyCelsius,
+    required double resolutionCelsius,
+  }) async {
+    final body = await _get('/datalogger/uncertainty', query: {
+      'maxTimeMinutes': maxTimeMinutes.toString(),
+      'sampleRateMinutes': sampleRateMinutes.toString(),
+      'accuracyCelsius': accuracyCelsius.toString(),
+      'resolutionCelsius': resolutionCelsius.toString(),
+    });
+    return DataloggerUncertaintyResult(
+      maxTimeMinutes: _firstDouble(body['maxTimeMinutes']),
+      sampleRateMinutes: _firstDouble(body['sampleRateMinutes']),
+      accuracyCelsius: _firstDouble(body['accuracyCelsius']),
+      resolutionCelsius: _firstDouble(body['resolutionCelsius']),
+      widthCelsius: _firstDouble(body['widthCelsius']),
+    );
+  }
+
+  Future<DataloggerCalibrationResult> calibrateDatalogger({
+    required List<({double controlCelsius, double readCelsius})> pairs,
+    required List<({int minutesFromStart, double readCelsius})> series,
+  }) async {
+    final payload = <String, dynamic>{
+      'pairs': [
+        for (final p in pairs)
+          {
+            'controlCelsius': p.controlCelsius,
+            'readCelsius': p.readCelsius,
+          }
+      ],
+      'series': [
+        for (final s in series)
+          {
+            'minutesFromStart': s.minutesFromStart,
+            'readCelsius': s.readCelsius,
+          }
+      ],
+    };
+    final body = await _postJson(
+      '/datalogger/calibrate',
+      payload,
+      timeout: const Duration(seconds: 30),
+    );
+    final arr = body['corrected'];
+    if (arr is! List) {
+      throw const RServiceException('Format inattendu côté R (corrected)');
+    }
+    final corrected = <CalibratedReadingResult>[];
+    for (final item in arr) {
+      final m = item as Map<String, dynamic>;
+      corrected.add(CalibratedReadingResult(
+        minutesFromStart: _firstInt(m['minutesFromStart']),
+        temperatureCelsius: _firstDouble(m['temperatureCelsius']),
+        seCelsius: _firstDoubleOrNull(m['seCelsius']),
+      ));
+    }
+    return DataloggerCalibrationResult(
+      pairCount: _firstInt(body['pairCount']),
+      seriesCount: _firstInt(body['seriesCount']),
+      corrected: corrected,
+    );
+  }
+
+  Future<MovementAnalysisResult> analyzeMovement({
+    required List<
+            ({double secondsFromStart, double x, double y, double z})>
+        readings,
+    double daysQuiet = 2,
+    double skipDays = 0.5,
+    double k = 4,
+    int windowSize = 15,
+  }) async {
+    final payload = <String, dynamic>{
+      'daysQuiet': daysQuiet,
+      'skipDays': skipDays,
+      'k': k,
+      'windowSize': windowSize,
+      'readings': [
+        for (final r in readings)
+          {
+            'secondsFromStart': r.secondsFromStart,
+            'x': r.x,
+            'y': r.y,
+            'z': r.z,
+          }
+      ],
+    };
+    final body = await _postJson(
+      '/datalogger/movement',
+      payload,
+      timeout: const Duration(minutes: 2),
+    );
+    final arr = body['points'];
+    if (arr is! List) {
+      throw const RServiceException('Format inattendu côté R (points)');
+    }
+    final points = <MovementPointResult>[];
+    for (final item in arr) {
+      final m = item as Map<String, dynamic>;
+      final peak = m['isPeak'];
+      final isPeak = peak is List && peak.isNotEmpty
+          ? peak.first == true
+          : peak == true;
+      points.add(MovementPointResult(
+        secondsFromStart: _firstDouble(m['secondsFromStart']),
+        movementStandardized: _firstDoubleOrNull(m['movementStandardized']),
+        isPeak: isPeak,
+      ));
+    }
+    return MovementAnalysisResult(
+      inputPoints: _firstInt(body['inputPoints']),
+      pointCount: _firstInt(body['pointCount']),
+      daysQuiet: _firstDouble(body['daysQuiet']),
+      windowSize: _firstInt(body['windowSize']),
+      points: points,
+    );
+  }
+
   Future<HatchingSuccessResult> predictHatchingSuccess({
     required double temperatureCelsius,
     required String species,
@@ -286,6 +407,74 @@ class SexRatioResult {
   final double maleFrequency;
   final double maleFrequencyLow;
   final double maleFrequencyHigh;
+}
+
+class DataloggerUncertaintyResult {
+  const DataloggerUncertaintyResult({
+    required this.maxTimeMinutes,
+    required this.sampleRateMinutes,
+    required this.accuracyCelsius,
+    required this.resolutionCelsius,
+    required this.widthCelsius,
+  });
+
+  final double maxTimeMinutes;
+  final double sampleRateMinutes;
+  final double accuracyCelsius;
+  final double resolutionCelsius;
+  final double widthCelsius;
+}
+
+class CalibratedReadingResult {
+  const CalibratedReadingResult({
+    required this.minutesFromStart,
+    required this.temperatureCelsius,
+    required this.seCelsius,
+  });
+
+  final int minutesFromStart;
+  final double temperatureCelsius;
+  final double? seCelsius;
+}
+
+class DataloggerCalibrationResult {
+  const DataloggerCalibrationResult({
+    required this.pairCount,
+    required this.seriesCount,
+    required this.corrected,
+  });
+
+  final int pairCount;
+  final int seriesCount;
+  final List<CalibratedReadingResult> corrected;
+}
+
+class MovementPointResult {
+  const MovementPointResult({
+    required this.secondsFromStart,
+    required this.movementStandardized,
+    required this.isPeak,
+  });
+
+  final double secondsFromStart;
+  final double? movementStandardized;
+  final bool isPeak;
+}
+
+class MovementAnalysisResult {
+  const MovementAnalysisResult({
+    required this.inputPoints,
+    required this.pointCount,
+    required this.daysQuiet,
+    required this.windowSize,
+    required this.points,
+  });
+
+  final int inputPoints;
+  final int pointCount;
+  final double daysQuiet;
+  final int windowSize;
+  final List<MovementPointResult> points;
 }
 
 class HatchingSuccessResult {

@@ -1,0 +1,7 @@
+class: MovementAnalysis
+fields:
+  inputPoints: int
+  pointCount: int
+  daysQuiet: double
+  windowSize: int
+  points: List<MovementPoint>

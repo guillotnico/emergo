@@ -1,0 +1,5 @@
+class: CalibratedReading
+fields:
+  minutesFromStart: int
+  temperatureCelsius: double
+  seCelsius: double?

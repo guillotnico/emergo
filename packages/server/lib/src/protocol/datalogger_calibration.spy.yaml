@@ -1,0 +1,5 @@
+class: DataloggerCalibration
+fields:
+  pairCount: int
+  seriesCount: int
+  corrected: List<CalibratedReading>

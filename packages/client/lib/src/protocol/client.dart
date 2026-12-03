@@ -12,10 +12,20 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'dart:async' as _ida;
 
+import 'package:emergo_client/src/protocol/accelerometer_reading.dart'
+    as _i41327yn;
+import 'package:emergo_client/src/protocol/calibration_pair.dart' as _i8sbfhnf;
+import 'package:emergo_client/src/protocol/datalogger_calibration.dart'
+    as _ijugtcrd;
+import 'package:emergo_client/src/protocol/datalogger_uncertainty.dart'
+    as _iuq5di12;
 import 'package:emergo_client/src/protocol/hatching_success_prediction.dart'
     as _ivf69t8x;
+import 'package:emergo_client/src/protocol/movement_analysis.dart' as _i83kp8v1;
 import 'package:emergo_client/src/protocol/nest_analysis.dart' as _izwcrzu1;
 import 'package:emergo_client/src/protocol/nest_reading.dart' as _iu5qz5bg;
+import 'package:emergo_client/src/protocol/raw_logger_reading.dart'
+    as _injp5ib0;
 import 'package:emergo_client/src/protocol/season_reading.dart' as _i5d59xef;
 import 'package:emergo_client/src/protocol/season_simulation.dart' as _iwo2qa11;
 import 'package:emergo_client/src/protocol/sex_ratio_prediction.dart'
@@ -24,6 +34,57 @@ import 'package:http/http.dart' as _i85jenna;
 import 'package:serverpod_client/serverpod_client.dart' as _isc;
 
 import 'protocol.dart' as _il2as5qe;
+
+/// {@category Endpoint}
+class EndpointDatalogger extends _isc.EndpointRef {
+  EndpointDatalogger(_isc.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'datalogger';
+
+  _ida.Future<_iuq5di12.DataloggerUncertainty> uncertainty({
+    required double maxTimeMinutes,
+    required double sampleRateMinutes,
+    required double accuracyCelsius,
+    required double resolutionCelsius,
+  }) => caller.callServerEndpoint<_iuq5di12.DataloggerUncertainty>(
+    'datalogger',
+    'uncertainty',
+    {
+      'maxTimeMinutes': maxTimeMinutes,
+      'sampleRateMinutes': sampleRateMinutes,
+      'accuracyCelsius': accuracyCelsius,
+      'resolutionCelsius': resolutionCelsius,
+    },
+  );
+
+  _ida.Future<_ijugtcrd.DataloggerCalibration> calibrate({
+    required List<_i8sbfhnf.CalibrationPair> pairs,
+    required List<_injp5ib0.RawLoggerReading> series,
+  }) => caller.callServerEndpoint<_ijugtcrd.DataloggerCalibration>(
+    'datalogger',
+    'calibrate',
+    {'pairs': pairs, 'series': series},
+  );
+
+  _ida.Future<_i83kp8v1.MovementAnalysis> movement({
+    required List<_i41327yn.AccelerometerReading> readings,
+    double? daysQuiet,
+    double? skipDays,
+    double? k,
+    int? windowSize,
+  }) => caller.callServerEndpoint<_i83kp8v1.MovementAnalysis>(
+    'datalogger',
+    'movement',
+    {
+      'readings': readings,
+      'daysQuiet': daysQuiet,
+      'skipDays': skipDays,
+      'k': k,
+      'windowSize': windowSize,
+    },
+  );
+}
 
 /// {@category Endpoint}
 class EndpointGreeting extends _isc.EndpointRef {
@@ -137,12 +198,15 @@ class Client extends _isc.ServerpodClientShared {
              disconnectStreamsOnLostInternetConnection,
          httpClientOverride: httpClientOverride,
        ) {
+    datalogger = EndpointDatalogger(this);
     greeting = EndpointGreeting(this);
     hatchingSuccess = EndpointHatchingSuccess(this);
     nests = EndpointNests(this);
     season = EndpointSeason(this);
     sexRatio = EndpointSexRatio(this);
   }
+
+  late final EndpointDatalogger datalogger;
 
   late final EndpointGreeting greeting;
 
@@ -156,6 +220,7 @@ class Client extends _isc.ServerpodClientShared {
 
   @override
   Map<String, _isc.EndpointRef> get endpointRefLookup => {
+    'datalogger': datalogger,
     'greeting': greeting,
     'hatchingSuccess': hatchingSuccess,
     'nests': nests,

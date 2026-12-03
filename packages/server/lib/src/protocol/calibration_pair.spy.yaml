@@ -1,0 +1,4 @@
+class: CalibrationPair
+fields:
+  controlCelsius: double
+  readCelsius: double

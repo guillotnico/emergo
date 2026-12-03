@@ -11,22 +11,43 @@
 // ignore_for_file: dead_code, unnecessary_type_check
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+import 'package:emergo_server/src/generated/accelerometer_reading.dart'
+    as _ivxh7x7s;
+import 'package:emergo_server/src/generated/calibration_pair.dart' as _ippcztzw;
 import 'package:emergo_server/src/generated/nest_reading.dart' as _ia26uoaj;
+import 'package:emergo_server/src/generated/raw_logger_reading.dart'
+    as _ixops5qb;
 import 'package:emergo_server/src/generated/season_reading.dart' as _ifchqvuo;
 import 'package:serverpod/protocol.dart' as _isp;
 import 'package:serverpod/serverpod.dart' as _is;
+import 'accelerometer_reading.dart' as _izl91ibh;
+import 'calibrated_reading.dart' as _iv6bbkh4;
+import 'calibration_pair.dart' as _ik7yzxgh;
+import 'datalogger_calibration.dart' as _iq3trsf7;
+import 'datalogger_uncertainty.dart' as _i2xez0c8;
 import 'hatching_success_prediction.dart' as _i4scetg6;
+import 'movement_analysis.dart' as _ikee21yv;
+import 'movement_point.dart' as _iwd774ul;
 import 'nest.dart' as _i6fhmjbs;
 import 'nest_analysis.dart' as _ifrlvz7g;
 import 'nest_reading.dart' as _iowmpkqx;
+import 'raw_logger_reading.dart' as _ivjz2gz7;
 import 'season_point.dart' as _iezg90em;
 import 'season_reading.dart' as _i96buima;
 import 'season_simulation.dart' as _i7f6j451;
 import 'sex_ratio_prediction.dart' as _ioqlzjrp;
+export 'accelerometer_reading.dart';
+export 'calibrated_reading.dart';
+export 'calibration_pair.dart';
+export 'datalogger_calibration.dart';
+export 'datalogger_uncertainty.dart';
 export 'hatching_success_prediction.dart';
+export 'movement_analysis.dart';
+export 'movement_point.dart';
 export 'nest.dart';
 export 'nest_analysis.dart';
 export 'nest_reading.dart';
+export 'raw_logger_reading.dart';
 export 'season_point.dart';
 export 'season_reading.dart';
 export 'season_simulation.dart';
@@ -45,32 +66,61 @@ class Protocol extends _is.DatabaseSerializationManager
       _is.ProtocolDeserialization.cached(
         this,
         types: const [
+          _is.getType<_izl91ibh.AccelerometerReading>,
+          _is.getType<_iv6bbkh4.CalibratedReading>,
+          _is.getType<_ik7yzxgh.CalibrationPair>,
+          _is.getType<_iq3trsf7.DataloggerCalibration>,
+          _is.getType<_i2xez0c8.DataloggerUncertainty>,
           _is.getType<_i4scetg6.HatchingSuccessPrediction>,
+          _is.getType<_ikee21yv.MovementAnalysis>,
+          _is.getType<_iwd774ul.MovementPoint>,
           _is.getType<_i6fhmjbs.Nest>,
           _is.getType<_ifrlvz7g.NestAnalysis>,
           _is.getType<_iowmpkqx.NestReading>,
+          _is.getType<_ivjz2gz7.RawLoggerReading>,
           _is.getType<_iezg90em.SeasonPoint>,
           _is.getType<_i96buima.SeasonReading>,
           _is.getType<_i7f6j451.SeasonSimulation>,
           _is.getType<_ioqlzjrp.SexRatioPrediction>,
+          _is.getType<_izl91ibh.AccelerometerReading?>,
+          _is.getType<_iv6bbkh4.CalibratedReading?>,
+          _is.getType<_ik7yzxgh.CalibrationPair?>,
+          _is.getType<_iq3trsf7.DataloggerCalibration?>,
+          _is.getType<_i2xez0c8.DataloggerUncertainty?>,
           _is.getType<_i4scetg6.HatchingSuccessPrediction?>,
+          _is.getType<_ikee21yv.MovementAnalysis?>,
+          _is.getType<_iwd774ul.MovementPoint?>,
           _is.getType<_i6fhmjbs.Nest?>,
           _is.getType<_ifrlvz7g.NestAnalysis?>,
           _is.getType<_iowmpkqx.NestReading?>,
+          _is.getType<_ivjz2gz7.RawLoggerReading?>,
           _is.getType<_iezg90em.SeasonPoint?>,
           _is.getType<_i96buima.SeasonReading?>,
           _is.getType<_i7f6j451.SeasonSimulation?>,
           _is.getType<_ioqlzjrp.SexRatioPrediction?>,
+          _is.getType<List<_iv6bbkh4.CalibratedReading>>,
+          _is.getType<List<_iwd774ul.MovementPoint>>,
           _is.getType<List<_iezg90em.SeasonPoint>>,
+          _is.getType<List<_ippcztzw.CalibrationPair>>,
+          _is.getType<List<_ixops5qb.RawLoggerReading>>,
+          _is.getType<List<_ivxh7x7s.AccelerometerReading>>,
           _is.getType<List<_ia26uoaj.NestReading>>,
           _is.getType<List<_ifchqvuo.SeasonReading>>,
         ],
         modules: const [_isp.Protocol.new],
         classNames: const [
+          'AccelerometerReading',
+          'CalibratedReading',
+          'CalibrationPair',
+          'DataloggerCalibration',
+          'DataloggerUncertainty',
           'HatchingSuccessPrediction',
+          'MovementAnalysis',
+          'MovementPoint',
           'Nest',
           'NestAnalysis',
           'NestReading',
+          'RawLoggerReading',
           'SeasonPoint',
           'SeasonReading',
           'SeasonSimulation',
@@ -166,8 +216,29 @@ class Protocol extends _is.DatabaseSerializationManager
       }
     }
 
+    if (t == _izl91ibh.AccelerometerReading) {
+      return _izl91ibh.AccelerometerReading.fromJson(data) as T;
+    }
+    if (t == _iv6bbkh4.CalibratedReading) {
+      return _iv6bbkh4.CalibratedReading.fromJson(data) as T;
+    }
+    if (t == _ik7yzxgh.CalibrationPair) {
+      return _ik7yzxgh.CalibrationPair.fromJson(data) as T;
+    }
+    if (t == _iq3trsf7.DataloggerCalibration) {
+      return _iq3trsf7.DataloggerCalibration.fromJson(data) as T;
+    }
+    if (t == _i2xez0c8.DataloggerUncertainty) {
+      return _i2xez0c8.DataloggerUncertainty.fromJson(data) as T;
+    }
     if (t == _i4scetg6.HatchingSuccessPrediction) {
       return _i4scetg6.HatchingSuccessPrediction.fromJson(data) as T;
+    }
+    if (t == _ikee21yv.MovementAnalysis) {
+      return _ikee21yv.MovementAnalysis.fromJson(data) as T;
+    }
+    if (t == _iwd774ul.MovementPoint) {
+      return _iwd774ul.MovementPoint.fromJson(data) as T;
     }
     if (t == _i6fhmjbs.Nest) {
       return _i6fhmjbs.Nest.fromJson(data) as T;
@@ -177,6 +248,9 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _iowmpkqx.NestReading) {
       return _iowmpkqx.NestReading.fromJson(data) as T;
+    }
+    if (t == _ivjz2gz7.RawLoggerReading) {
+      return _ivjz2gz7.RawLoggerReading.fromJson(data) as T;
     }
     if (t == _iezg90em.SeasonPoint) {
       return _iezg90em.SeasonPoint.fromJson(data) as T;
@@ -190,10 +264,41 @@ class Protocol extends _is.DatabaseSerializationManager
     if (t == _ioqlzjrp.SexRatioPrediction) {
       return _ioqlzjrp.SexRatioPrediction.fromJson(data) as T;
     }
+    if (t == _is.getType<_izl91ibh.AccelerometerReading?>()) {
+      return (data != null
+          ? _izl91ibh.AccelerometerReading.fromJson(data)
+          : null) as T;
+    }
+    if (t == _is.getType<_iv6bbkh4.CalibratedReading?>()) {
+      return (data != null ? _iv6bbkh4.CalibratedReading.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_ik7yzxgh.CalibrationPair?>()) {
+      return (data != null ? _ik7yzxgh.CalibrationPair.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iq3trsf7.DataloggerCalibration?>()) {
+      return (data != null
+          ? _iq3trsf7.DataloggerCalibration.fromJson(data)
+          : null) as T;
+    }
+    if (t == _is.getType<_i2xez0c8.DataloggerUncertainty?>()) {
+      return (data != null
+          ? _i2xez0c8.DataloggerUncertainty.fromJson(data)
+          : null) as T;
+    }
     if (t == _is.getType<_i4scetg6.HatchingSuccessPrediction?>()) {
       return (data != null
           ? _i4scetg6.HatchingSuccessPrediction.fromJson(data)
           : null) as T;
+    }
+    if (t == _is.getType<_ikee21yv.MovementAnalysis?>()) {
+      return (data != null ? _ikee21yv.MovementAnalysis.fromJson(data) : null)
+          as T;
+    }
+    if (t == _is.getType<_iwd774ul.MovementPoint?>()) {
+      return (data != null ? _iwd774ul.MovementPoint.fromJson(data) : null)
+          as T;
     }
     if (t == _is.getType<_i6fhmjbs.Nest?>()) {
       return (data != null ? _i6fhmjbs.Nest.fromJson(data) : null) as T;
@@ -203,6 +308,10 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (t == _is.getType<_iowmpkqx.NestReading?>()) {
       return (data != null ? _iowmpkqx.NestReading.fromJson(data) : null) as T;
+    }
+    if (t == _is.getType<_ivjz2gz7.RawLoggerReading?>()) {
+      return (data != null ? _ivjz2gz7.RawLoggerReading.fromJson(data) : null)
+          as T;
     }
     if (t == _is.getType<_iezg90em.SeasonPoint?>()) {
       return (data != null ? _iezg90em.SeasonPoint.fromJson(data) : null) as T;
@@ -219,9 +328,34 @@ class Protocol extends _is.DatabaseSerializationManager
       return (data != null ? _ioqlzjrp.SexRatioPrediction.fromJson(data) : null)
           as T;
     }
+    if (t == List<_iv6bbkh4.CalibratedReading>) {
+      return (data as List)
+          .map((e) => deserialize<_iv6bbkh4.CalibratedReading>(e))
+          .toList() as T;
+    }
+    if (t == List<_iwd774ul.MovementPoint>) {
+      return (data as List)
+          .map((e) => deserialize<_iwd774ul.MovementPoint>(e))
+          .toList() as T;
+    }
     if (t == List<_iezg90em.SeasonPoint>) {
       return (data as List)
           .map((e) => deserialize<_iezg90em.SeasonPoint>(e))
+          .toList() as T;
+    }
+    if (t == List<_ippcztzw.CalibrationPair>) {
+      return (data as List)
+          .map((e) => deserialize<_ippcztzw.CalibrationPair>(e))
+          .toList() as T;
+    }
+    if (t == List<_ixops5qb.RawLoggerReading>) {
+      return (data as List)
+          .map((e) => deserialize<_ixops5qb.RawLoggerReading>(e))
+          .toList() as T;
+    }
+    if (t == List<_ivxh7x7s.AccelerometerReading>) {
+      return (data as List)
+          .map((e) => deserialize<_ivxh7x7s.AccelerometerReading>(e))
           .toList() as T;
     }
     if (t == List<_ia26uoaj.NestReading>) {
@@ -249,10 +383,18 @@ class Protocol extends _is.DatabaseSerializationManager
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
+      _izl91ibh.AccelerometerReading => 'AccelerometerReading',
+      _iv6bbkh4.CalibratedReading => 'CalibratedReading',
+      _ik7yzxgh.CalibrationPair => 'CalibrationPair',
+      _iq3trsf7.DataloggerCalibration => 'DataloggerCalibration',
+      _i2xez0c8.DataloggerUncertainty => 'DataloggerUncertainty',
       _i4scetg6.HatchingSuccessPrediction => 'HatchingSuccessPrediction',
+      _ikee21yv.MovementAnalysis => 'MovementAnalysis',
+      _iwd774ul.MovementPoint => 'MovementPoint',
       _i6fhmjbs.Nest => 'Nest',
       _ifrlvz7g.NestAnalysis => 'NestAnalysis',
       _iowmpkqx.NestReading => 'NestReading',
+      _ivjz2gz7.RawLoggerReading => 'RawLoggerReading',
       _iezg90em.SeasonPoint => 'SeasonPoint',
       _i96buima.SeasonReading => 'SeasonReading',
       _i7f6j451.SeasonSimulation => 'SeasonSimulation',
@@ -271,14 +413,30 @@ class Protocol extends _is.DatabaseSerializationManager
     }
 
     switch (data) {
+      case _izl91ibh.AccelerometerReading():
+        return 'AccelerometerReading';
+      case _iv6bbkh4.CalibratedReading():
+        return 'CalibratedReading';
+      case _ik7yzxgh.CalibrationPair():
+        return 'CalibrationPair';
+      case _iq3trsf7.DataloggerCalibration():
+        return 'DataloggerCalibration';
+      case _i2xez0c8.DataloggerUncertainty():
+        return 'DataloggerUncertainty';
       case _i4scetg6.HatchingSuccessPrediction():
         return 'HatchingSuccessPrediction';
+      case _ikee21yv.MovementAnalysis():
+        return 'MovementAnalysis';
+      case _iwd774ul.MovementPoint():
+        return 'MovementPoint';
       case _i6fhmjbs.Nest():
         return 'Nest';
       case _ifrlvz7g.NestAnalysis():
         return 'NestAnalysis';
       case _iowmpkqx.NestReading():
         return 'NestReading';
+      case _ivjz2gz7.RawLoggerReading():
+        return 'RawLoggerReading';
       case _iezg90em.SeasonPoint():
         return 'SeasonPoint';
       case _i96buima.SeasonReading():
@@ -301,8 +459,29 @@ class Protocol extends _is.DatabaseSerializationManager
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
     }
+    if (dataClassName == 'AccelerometerReading') {
+      return deserialize<_izl91ibh.AccelerometerReading>(data['data']);
+    }
+    if (dataClassName == 'CalibratedReading') {
+      return deserialize<_iv6bbkh4.CalibratedReading>(data['data']);
+    }
+    if (dataClassName == 'CalibrationPair') {
+      return deserialize<_ik7yzxgh.CalibrationPair>(data['data']);
+    }
+    if (dataClassName == 'DataloggerCalibration') {
+      return deserialize<_iq3trsf7.DataloggerCalibration>(data['data']);
+    }
+    if (dataClassName == 'DataloggerUncertainty') {
+      return deserialize<_i2xez0c8.DataloggerUncertainty>(data['data']);
+    }
     if (dataClassName == 'HatchingSuccessPrediction') {
       return deserialize<_i4scetg6.HatchingSuccessPrediction>(data['data']);
+    }
+    if (dataClassName == 'MovementAnalysis') {
+      return deserialize<_ikee21yv.MovementAnalysis>(data['data']);
+    }
+    if (dataClassName == 'MovementPoint') {
+      return deserialize<_iwd774ul.MovementPoint>(data['data']);
     }
     if (dataClassName == 'Nest') {
       return deserialize<_i6fhmjbs.Nest>(data['data']);
@@ -312,6 +491,9 @@ class Protocol extends _is.DatabaseSerializationManager
     }
     if (dataClassName == 'NestReading') {
       return deserialize<_iowmpkqx.NestReading>(data['data']);
+    }
+    if (dataClassName == 'RawLoggerReading') {
+      return deserialize<_ivjz2gz7.RawLoggerReading>(data['data']);
     }
     if (dataClassName == 'SeasonPoint') {
       return deserialize<_iezg90em.SeasonPoint>(data['data']);

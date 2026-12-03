@@ -1,0 +1,7 @@
+class: DataloggerUncertainty
+fields:
+  maxTimeMinutes: double
+  sampleRateMinutes: double
+  accuracyCelsius: double
+  resolutionCelsius: double
+  widthCelsius: double

@@ -1,3 +1,7 @@
+datalogger:
+  - uncertainty:
+  - calibrate:
+  - movement:
 greeting:
   - hello:
 hatchingSuccess:

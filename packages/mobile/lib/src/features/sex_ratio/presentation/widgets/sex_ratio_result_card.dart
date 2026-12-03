@@ -56,6 +56,7 @@ class SexRatioResultCard extends StatelessWidget {
                     icon: Icons.male,
                     color: AppColors.male,
                     surface: AppColors.maleSurface,
+                    onSurface: AppColors.maleOnSurface,
                     label: 'Mâles',
                     pct: malePct,
                     low: maleLow,
@@ -68,6 +69,7 @@ class SexRatioResultCard extends StatelessWidget {
                     icon: Icons.female,
                     color: AppColors.female,
                     surface: AppColors.femaleSurface,
+                    onSurface: AppColors.femaleOnSurface,
                     label: 'Femelles',
                     pct: femalePct,
                     low: femaleLow,
@@ -126,6 +128,7 @@ class _SexTile extends StatelessWidget {
     required this.icon,
     required this.color,
     required this.surface,
+    required this.onSurface,
     required this.label,
     required this.pct,
     required this.low,
@@ -135,6 +138,7 @@ class _SexTile extends StatelessWidget {
   final IconData icon;
   final Color color;
   final Color surface;
+  final Color onSurface;
   final String label;
   final double pct;
   final double low;
@@ -146,6 +150,10 @@ class _SexTile extends StatelessWidget {
     final pctText = (pct * 100).toStringAsFixed(1);
     final lowText = (low * 100).toStringAsFixed(1);
     final highText = (high * 100).toStringAsFixed(1);
+    final softOnSurface = Color.alphaBlend(
+      onSurface.withValues(alpha: 0.75),
+      surface,
+    );
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
@@ -169,7 +177,10 @@ class _SexTile extends StatelessWidget {
               const SizedBox(width: AppSpacing.sm),
               Text(
                 label,
-                style: theme.textTheme.labelLarge?.copyWith(color: color),
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: onSurface,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ],
           ),
@@ -178,8 +189,8 @@ class _SexTile extends StatelessWidget {
             text: TextSpan(
               style: theme.textTheme.displayLarge?.copyWith(
                 fontSize: 32,
-                fontWeight: FontWeight.w700,
-                color: theme.colorScheme.onSurface,
+                fontWeight: FontWeight.w800,
+                color: onSurface,
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),
               children: [
@@ -187,7 +198,8 @@ class _SexTile extends StatelessWidget {
                 TextSpan(
                   text: ' %',
                   style: theme.textTheme.titleMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                    color: onSurface,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ],
@@ -197,7 +209,8 @@ class _SexTile extends StatelessWidget {
           Text(
             'IC 95 % : $lowText à $highText %',
             style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+              color: softOnSurface,
+              fontWeight: FontWeight.w500,
             ),
           ),
         ],

@@ -11,6 +11,8 @@ abstract final class AppColors {
 
   static const Color male = Color(0xFF2E7DB8);
   static const Color maleSurface = Color(0xFFE3F0FA);
+  static const Color maleOnSurface = Color(0xFF0F3A5C);
   static const Color female = Color(0xFFD94F8E);
   static const Color femaleSurface = Color(0xFFFBE4EE);
+  static const Color femaleOnSurface = Color(0xFF6B1F42);
 }
